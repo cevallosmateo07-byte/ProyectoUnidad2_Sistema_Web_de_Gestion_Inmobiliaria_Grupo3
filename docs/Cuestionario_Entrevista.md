@@ -1,75 +1,74 @@
 # Cuestionario y registro de respuestas (entrevista a la docente)
-Entrevistada: Ing. Eleana Inés Jerez Villota. Fecha: 16/11/2026. Fuente completa y vigente: sección 3.2 del SRS (`docs/Grupo3_SRS.pdf`).
-Las respuestas marcadas «Ref. otro grupo» provienen de la entrevista de otro equipo a la misma docente y están por confirmar.
+Entrevistada: Ing. Eleana Inés Jerez Villota. Fechas: 16/11/2026 y 17/11/2026 (segunda sesión). Fuente completa: sección 3.2 del SRS (`docs/Grupo3_SRS.pdf`, versión 1.1).
 
 ## P-01. ¿Qué personas usarán el sistema web y qué podrá hacer cada una?
 
-**Respuesta:** [Entrevista del grupo] Solo el propietario y el administrador; podría haber también un contador o asistente, pero nadie más. Cada rol debe tener usuario y contraseña. [Ref. otro grupo] El propietario administra sus propiedades; el administrador ve y hace todo; el administrador externo no entra al sistema.
+**Respuesta:** El administrador del sistema ve y hace todo: propiedades, propietarios y a quién pertenece cada propiedad. El propietario solo gestiona sus propiedades. Puede haber un contador o asistente que ingresa facturas y ve los reportes de ingresos y egresos, pero no el inventario ni los datos generales. El administrador externo no tiene rol: solo se registra su contrato. Cada rol tiene usuario y contraseña.
 
-**Decisión / pendiente:** Decidido: roles propietario y administrador (el contador/asistente queda fuera de esta versión por decisión del equipo). Pendiente: permisos por rol (PD-04).
+**Decisión:** Decidido: tres roles de usuario (RN-01).
 
 ## P-02. ¿Qué datos debe tener el registro de una propiedad?
 
-**Respuesta:** [Entrevista del grupo] Los datos de la propiedad: quién la administra, si es renta temporal o fija y a qué propietario pertenece. [Ref. otro grupo] Los datos salen de los contratos: metros cuadrados, ambientes, habitaciones, tipo de cerraduras e infraestructura; y si está amoblada.
+**Respuesta:** Nombre, metros cuadrados y características principales de infraestructura (parte arquitectónica); a qué propietario pertenece y su modalidad de renta. Si está amoblada se registra su inventario, sea renta fija o temporal.
 
-**Decisión / pendiente:** Parcial. Pendiente: lista final de datos obligatorios con ejemplos de contratos (PD-02).
+**Decisión:** Decidido (RN-03, RN-13).
 
 ## P-03. ¿Qué funciones no debe hacer el sistema (reservas, publicación, búsqueda, visitas, firma de contratos, pagos)?
 
-**Respuesta:** [Entrevista del grupo] Ninguna de ellas: las realizan Airbnb o Booking y el administrador externo. El sistema solo registra propiedades, su inventario y a qué propietario pertenece cada una.
+**Respuesta:** Ninguna de ellas: las realizan Airbnb o Booking y el administrador externo. La docente lo reafirmó en la segunda sesión.
 
-**Decisión / pendiente:** Decidido (RN-02, RN-03).
+**Decisión:** Decidido (RN-02).
 
 ## P-04. ¿Debe conectarse con otras herramientas (plataformas de pago, Google Maps)?
 
-**Respuesta:** [Entrevista del grupo] No. La ubicación mediante API sería un extra de poca utilidad.
+**Respuesta:** No. La ubicación mediante API sería un extra de poca utilidad.
 
-**Decisión / pendiente:** Decidido: sin integraciones (RN-10).
+**Decisión:** Decidido: sin integraciones (RN-10).
 
 ## P-05. ¿Qué normativa de seguridad o protección de datos debe cumplirse?
 
-**Respuesta:** [Entrevista del grupo] Revisar lo que indica la norma en cuanto a seguridad, visto en clase.
+**Respuesta:** Aplicar lo que indica la norma de seguridad vista en clase: acceso con usuario y contraseña y protección de los contratos.
 
-**Decisión / pendiente:** Pendiente: identificar la norma aplicable (PD-03).
+**Decisión:** Decidido: acceso por rol y PDF protegidos (RN-11, RNF-01, RNF-10).
 
 ## P-06. ¿Cómo se entrega el sistema por etapas y qué condiciones indican que está terminado?
 
-**Respuesta:** [Entrevista del grupo] Por incrementos funcionales, según el cronograma de la docente. El primero sería gestión de propiedades y contratos (carga de PDF), según la docente. Terminado: gestionar propiedades, subir contratos y generar reportes.
+**Respuesta:** Por incrementos que pasan por todas las etapas (requisitos, análisis, diseño, desarrollo, implementación y pruebas), según el cronograma de la guía. El primer incremento debe cubrir al menos la gestión de propiedades, de contratos y de los documentos PDF.
 
-**Decisión / pendiente:** Parcial: I1 indicado con reserva por la docente; confirmar el resto (PD-09).
+**Decisión:** Decidido: incrementos según CE §4.1 (ver sección 6).
 
 ## P-07. ¿Cómo se define el porcentaje del administrador y sobre qué base se calcula?
 
-**Respuesta:** [Entrevista del grupo] Varía entre el 20 % y el 30 % según el contrato entre el propietario y el administrador externo; no se gestiona en la plataforma, solo se sube el contrato.
+**Respuesta:** El porcentaje consta en el contrato de administración de cada propiedad en renta temporal. El caso de estudio fija los valores 20 %, 25 % o 30 % y lo aplica sobre los ingresos brutos del mes.
 
-**Decisión / pendiente:** Parcial. Pendiente: base de cálculo y uso del 25 % de la guía (PD-01).
+**Decisión:** Decidido (RN-07).
 
 ## P-08. ¿Qué ocurre si una propiedad pasa de renta fija a temporal, o al revés?
 
-**Respuesta:** [Entrevista del grupo] Se mantiene el historial anterior y se debe hacer un nuevo contrato; el contrato lo acuerdan el propietario y el administrador externo, no la plataforma. [Ref. otro grupo] Solo si terminó el contrato vigente.
+**Respuesta:** Depende del contrato: se hace un nuevo contrato y todo queda almacenado; se conserva el historial.
 
-**Decisión / pendiente:** Decidido (RN-05).
+**Decisión:** Decidido (RN-05).
 
 ## P-09. ¿Cómo se cargan y validan los contratos y los informes de la plataforma, y qué campos se extraen?
 
-**Respuesta:** [Entrevista del grupo] Solo se sube el documento; se guardan campos extraídos del contrato, por ejemplo la vigencia y el tipo de renta. [Ref. otro grupo] El informe mensual lo emite la plataforma y se carga igual que el contrato; puede llevar observaciones de novedades; en renta fija se guarda la garantía.
+**Respuesta:** Se suben los contratos de renta fija y de renta temporal en PDF. De la renta fija se registra el valor de la garantía y el canon mensual; de la renta temporal, el porcentaje del administrador. Se debe notificar el fin del contrato al inquilino y al propietario.
 
-**Decisión / pendiente:** Parcial. Pendiente: campos exactos y notificaciones (PD-02, PD-07).
+**Decisión:** Decidido (RN-06, RN-09, RN-15); notificación 7 días antes según la revisión docente.
 
 ## P-10. ¿Con qué periodicidad y contenido deben generarse los reportes?
 
-**Respuesta:** [Entrevista del grupo] Mensuales y anuales. [Ref. otro grupo] Por propiedad: ingreso total, egreso total (servicios básicos y comisión del administrador) y ganancia.
+**Respuesta:** Mensuales y anuales. Por propiedad: ingreso total, egreso total y ganancia.
 
-**Decisión / pendiente:** Periodicidad decidida (RN-08). Pendiente: fórmula de utilidad neta y formato de exportación (PD-08).
+**Decisión:** Decidido (RN-08, RN-16), con la utilidad neta calculada por modalidad.
 
 ## P-11. ¿Cómo se manejan los daños y el inventario de cada propiedad?
 
-**Respuesta:** Sin respuesta en la entrevista del grupo. [Ref. otro grupo] El inventario se registra solo si la propiedad está amoblada; el registro de daños aplica solo a renta fija, a cargo del propietario; en renta temporal lo gestiona el administrador con la plataforma.
+**Respuesta:** El inventario se registra cuando la propiedad está amoblada, independientemente de la modalidad. Los daños se registran en el inventario y la reposición se paga como egreso.
 
-**Decisión / pendiente:** Pendiente: confirmar con la docente (PD-06).
+**Decisión:** Decidido (RN-13, RN-14).
 
 ## P-12. ¿Quién realiza el cierre mensual y bajo qué condiciones?
 
-**Respuesta:** Sin respuesta en la entrevista del grupo ni en la referencia.
+**Respuesta:** El propietario. Deben estar pagadas las facturas de todos los servicios básicos, y en renta temporal también la administración externa. Hasta el día 15 de cada mes se cierra el mes anterior.
 
-**Decisión / pendiente:** Pendiente (PD-05).
+**Decisión:** Decidido (RN-12).

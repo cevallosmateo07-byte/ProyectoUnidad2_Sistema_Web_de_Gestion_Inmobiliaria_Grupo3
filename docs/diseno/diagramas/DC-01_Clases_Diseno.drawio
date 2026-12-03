@@ -1,0 +1,241 @@
+<mxfile host="app.diagrams.net"><diagram id="DC-01" name="DC-01"><mxGraphModel grid="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="node1" value="&lt;font style='font-size: 10.0px;' face='DejaVu Sans' color='#000000'&gt;«abstract»&lt;br/&gt;Persona&lt;/font&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;- idPersona: int&lt;br/&gt;- cedula: String&lt;br/&gt;- nombres: String&lt;br/&gt;- apellidos: String&lt;br/&gt;- telefono: String&lt;br/&gt;- correo: String&lt;br/&gt;- nombreUsuario: String&lt;br/&gt;- contrasenaHash: String&lt;br/&gt;- rol: Rol&lt;/font&gt;&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;+ actualizarDatos(): void&lt;br/&gt;+ iniciarSesion(usuario: String, clave: String): boolean&lt;br/&gt;+ tienePermiso(accion: String): boolean&lt;/font&gt;&lt;/div&gt;" style="verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=none;fillColor=#dbe6f4;strokeWidth=1;dashed=0;" parent="1" vertex="1">
+      <mxGeometry x="785.48" y="191.10000000000002" width="310.5" height="33.0" as="geometry" />
+    </mxCell>
+    <mxCell id="node12" value="&lt;font style='font-size: 10.0px;' face='DejaVu Sans' color='#000000'&gt;«enumeration»&lt;br/&gt;Rol&lt;/font&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;ADMINISTRADOR&lt;br/&gt;PROPIETARIO&lt;br/&gt;CONTADOR&lt;/font&gt;&lt;/div&gt;" style="verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=none;fillColor=#fde9c8;strokeWidth=1;dashed=0;" parent="1" vertex="1">
+      <mxGeometry x="933.6" y="555.35" width="104.24999999999989" height="33.0" as="geometry" />
+    </mxCell>
+    <mxCell id="node2" value="&lt;b&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;Propietario&lt;/font&gt;&lt;/b&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;- fechaRegistro: Date&lt;/font&gt;&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;+ registrarPropiedad(p: Propiedad): void&lt;br/&gt;+ cerrarMes(r: Reporte): boolean&lt;/font&gt;&lt;/div&gt;" style="verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=none;fillColor=#dbe6f4;strokeWidth=1;dashed=0;" parent="1" vertex="1">
+      <mxGeometry x="728.98" y="25.600000000000023" width="235.5" height="25.5" as="geometry" />
+    </mxCell>
+    <mxCell id="node6" value="&lt;b&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;Propiedad&lt;/font&gt;&lt;/b&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;- idPropiedad: int&lt;br/&gt;- nombre: String&lt;br/&gt;- metrosCuadrados: decimal&lt;br/&gt;- infraestructura: String&lt;br/&gt;- costoTotal: decimal&lt;br/&gt;- anioAdquisicion: int&lt;br/&gt;- modalidad: Modalidad&lt;br/&gt;- amoblada: boolean&lt;/font&gt;&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;+ cambiarModalidad(m: Modalidad): void&lt;br/&gt;+ calcularValorInventario(): decimal&lt;br/&gt;+ calcularInversionTotal(): decimal&lt;/font&gt;&lt;/div&gt;" style="verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=none;fillColor=#dbe6f4;strokeWidth=1;dashed=0;" parent="1" vertex="1">
+      <mxGeometry x="485.1" y="201.60000000000002" width="239.25" height="25.5" as="geometry" />
+    </mxCell>
+    <mxCell id="node3" value="&lt;b&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;Inquilino&lt;/font&gt;&lt;/b&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;- ocupacion: String&lt;/font&gt;&lt;/div&gt;" style="verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=none;fillColor=#dbe6f4;strokeWidth=1;dashed=0;" parent="1" vertex="1">
+      <mxGeometry x="1034.35" y="32.35000000000002" width="114.75" height="25.5" as="geometry" />
+    </mxCell>
+    <mxCell id="node7" value="&lt;b&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;Contrato&lt;/font&gt;&lt;/b&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;- idContrato: int&lt;br/&gt;- tipo: String&lt;br/&gt;- fechaFirma: Date&lt;br/&gt;- fechaInicio: Date&lt;br/&gt;- fechaVencimiento: Date&lt;br/&gt;- estado: EstadoContrato&lt;br/&gt;- archivoPdf: String&lt;br/&gt;- canonMensual: decimal&lt;br/&gt;- garantia: decimal&lt;br/&gt;- porcentajeComision: decimal&lt;/font&gt;&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;+ subirPdf(archivo: File): void&lt;br/&gt;+ actualizarEstado(): void&lt;br/&gt;+ diasParaVencer(): int&lt;/font&gt;&lt;/div&gt;" style="verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=none;fillColor=#dbe6f4;strokeWidth=1;dashed=0;" parent="1" vertex="1">
+      <mxGeometry x="1085.48" y="485.6" width="178.5" height="25.5" as="geometry" />
+    </mxCell>
+    <mxCell id="node4" value="&lt;b&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;AdministradorExterno&lt;/font&gt;&lt;/b&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;- empresa: String&lt;/font&gt;&lt;/div&gt;" style="verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=none;fillColor=#dbe6f4;strokeWidth=1;dashed=0;" parent="1" vertex="1">
+      <mxGeometry x="1207.85" y="32.35000000000002" width="147.75" height="25.5" as="geometry" />
+    </mxCell>
+    <mxCell id="node8" value="&lt;b&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;Informe&lt;/font&gt;&lt;/b&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;- idInforme: int&lt;br/&gt;- mes: int&lt;br/&gt;- anio: int&lt;br/&gt;- reservas: int&lt;br/&gt;- nochesOcupadas: int&lt;br/&gt;- nochesLibres: int&lt;br/&gt;- ingresoBruto: decimal&lt;br/&gt;- comision: decimal&lt;br/&gt;- archivo: String&lt;/font&gt;&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;+ calcularComision(porcentaje: decimal): decimal&lt;br/&gt;+ conciliarIngresos(registrado: decimal): boolean&lt;/font&gt;&lt;/div&gt;" style="verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=none;fillColor=#dbe6f4;strokeWidth=1;dashed=0;" parent="1" vertex="1">
+      <mxGeometry x="1249.85" y="786.1" width="285.75" height="25.5" as="geometry" />
+    </mxCell>
+    <mxCell id="node5" value="&lt;b&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;TipoPropiedad&lt;/font&gt;&lt;/b&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;- idTipo: int&lt;br/&gt;- nombre: String&lt;/font&gt;&lt;/div&gt;" style="verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=none;fillColor=#dbe6f4;strokeWidth=1;dashed=0;" parent="1" vertex="1">
+      <mxGeometry x="552.98" y="25.600000000000023" width="103.5" height="25.5" as="geometry" />
+    </mxCell>
+    <mxCell id="node9" value="&lt;b&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;Reporte&lt;/font&gt;&lt;/b&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;- idReporte: int&lt;br/&gt;- mes: int&lt;br/&gt;- anio: int&lt;br/&gt;- totalIngresos: decimal&lt;br/&gt;- totalEgresos: decimal&lt;br/&gt;- utilidadNeta: decimal&lt;br/&gt;- estadoCierre: boolean&lt;/font&gt;&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;+ calcularUtilidadNeta(): decimal&lt;br/&gt;+ exportar(formato: String): File&lt;br/&gt;+ cerrar(): boolean&lt;/font&gt;&lt;/div&gt;" style="verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=none;fillColor=#dbe6f4;strokeWidth=1;dashed=0;" parent="1" vertex="1">
+      <mxGeometry x="690.22" y="505.85" width="195.0" height="25.5" as="geometry" />
+    </mxCell>
+    <mxCell id="node10" value="&lt;b&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;ServicioBasico&lt;/font&gt;&lt;/b&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;- idServicio: int&lt;br/&gt;- tipo: String&lt;br/&gt;- monto: decimal&lt;br/&gt;- fechaEmision: Date&lt;br/&gt;- fechaVencimiento: Date&lt;br/&gt;- estadoPago: String&lt;br/&gt;- comprobante: String&lt;/font&gt;&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;+ registrarPago(comprobante: File): void&lt;br/&gt;+ estaPorVencer(): boolean&lt;/font&gt;&lt;/div&gt;" style="verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=none;fillColor=#dbe6f4;strokeWidth=1;dashed=0;" parent="1" vertex="1">
+      <mxGeometry x="29.6" y="512.6" width="236.25000000000003" height="25.5" as="geometry" />
+    </mxCell>
+    <mxCell id="node11" value="&lt;b&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;ItemInventario&lt;/font&gt;&lt;/b&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;- idItem: int&lt;br/&gt;- descripcion: String&lt;br/&gt;- categoria: String&lt;br/&gt;- cantidad: int&lt;br/&gt;- precioUnitario: decimal&lt;br/&gt;- estado: String&lt;/font&gt;&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;+ calcularSubtotal(): decimal&lt;br/&gt;+ cambiarEstado(e: String): void&lt;/font&gt;&lt;/div&gt;" style="verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=none;fillColor=#dbe6f4;strokeWidth=1;dashed=0;" parent="1" vertex="1">
+      <mxGeometry x="314.35" y="519.35" width="192.75" height="25.5" as="geometry" />
+    </mxCell>
+    <mxCell id="node13" value="&lt;font style='font-size: 10.0px;' face='DejaVu Sans' color='#000000'&gt;«enumeration»&lt;br/&gt;Modalidad&lt;/font&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;TRADICIONAL&lt;br/&gt;TEMPORAL&lt;/font&gt;&lt;/div&gt;" style="verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=none;fillColor=#fde9c8;strokeWidth=1;dashed=0;" parent="1" vertex="1">
+      <mxGeometry x="555.6" y="562.1" width="86.25" height="33.0" as="geometry" />
+    </mxCell>
+    <mxCell id="node14" value="&lt;font style='font-size: 10.0px;' face='DejaVu Sans' color='#000000'&gt;«enumeration»&lt;br/&gt;EstadoContrato&lt;/font&gt;&lt;hr size='1'/&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;POR_INICIAR&lt;br/&gt;VIGENTE&lt;br/&gt;VENCIDO&lt;br/&gt;TERMINADO&lt;/font&gt;&lt;/div&gt;" style="verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=none;fillColor=#fde9c8;strokeWidth=1;dashed=0;" parent="1" vertex="1">
+      <mxGeometry x="1093.35" y="835.6" width="108.75" height="33.0" as="geometry" />
+    </mxCell>
+    <mxCell id="edge14" style="html=1;endArrow=block;dashed=1;endFill=1;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.3;rounded=0;exitX=0.462;exitY=1.000;entryX=0.439;entryY=0.000;" parent="1" edge="1" source="node1" target="node12">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="957.8" y="413.74" as="sourcePoint" />
+        <mxPoint x="977.06" y="540.21" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="label_edge14" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];" parent="edge14" value="&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt; usa&lt;/font&gt;" vertex="1" connectable="0">
+      <mxGeometry as="geometry" relative="1" />
+    </mxCell>
+    <mxCell id="edge1" style="html=1;endArrow=block;dashed=0;endFill=0;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.3;rounded=0;exitX=0.464;exitY=1.000;entryX=0.356;entryY=0.000;" parent="1" edge="1" source="node2" target="node1">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="866.43" y="119.4" as="sourcePoint" />
+        <mxPoint x="888.49" y="172.91" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="edge5" style="html=1;endArrow=none;dashed=0;endFill=0;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.3;rounded=0;exitX=0.592;exitY=1.000;entryX=0.935;entryY=0.000;" parent="1" edge="1" source="node2" target="node6">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="795.99" y="119.4" as="sourcePoint" />
+        <mxPoint x="712.71" y="197.86" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="label_edge5" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];" parent="edge5" value="&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt; posee&lt;/font&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;0..*&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;1&lt;/font&gt;&lt;/div&gt;" vertex="1" connectable="0">
+      <mxGeometry as="geometry" relative="1" />
+    </mxCell>
+    <mxCell id="edge2" style="html=1;endArrow=block;dashed=0;endFill=0;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.3;rounded=0;exitX=0.579;exitY=1.000;entryX=0.731;entryY=0.000;" parent="1" edge="1" source="node3" target="node1">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="1064.55" y="112.63" as="sourcePoint" />
+        <mxPoint x="1023.68" y="174.34" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="edge7" style="html=1;endArrow=none;dashed=0;endFill=0;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.3;curved=1;exitX=0.474;exitY=1.000;entryX=0.434;entryY=0.000;" parent="1" edge="1" source="node3" target="node7">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="1102.82" y="112.8" as="sourcePoint" />
+        <mxPoint x="1162.51" y="481.71" as="targetPoint" />
+        <Array as="points">
+          <mxPoint x="1104.93" y="121.03" />
+          <mxPoint x="1109.41" y="139.27" />
+          <mxPoint x="1113.85" y="158.45" />
+          <mxPoint x="1115.37" y="163.91" />
+          <mxPoint x="1124.07" y="210.29" />
+          <mxPoint x="1139.11" y="302.06" />
+          <mxPoint x="1149.9" y="379.03" />
+          <mxPoint x="1158.94" y="450.8" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="label_edge7" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];" parent="edge7" value="&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt; arrienda&lt;/font&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;0..*&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;1&lt;/font&gt;&lt;/div&gt;" vertex="1" connectable="0">
+      <mxGeometry as="geometry" relative="1" />
+    </mxCell>
+    <mxCell id="edge3" style="html=1;endArrow=block;dashed=0;endFill=0;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.3;rounded=0;exitX=0.639;exitY=1.000;entryX=1.000;entryY=0.142;" parent="1" edge="1" source="node4" target="node1">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="1220.37" y="112.63" as="sourcePoint" />
+        <mxPoint x="1116.81" y="181.87" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="edge8" style="html=1;endArrow=none;dashed=0;endFill=0;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.3;rounded=0;exitX=0.519;exitY=1.000;entryX=0.627;entryY=0.000;" parent="1" edge="1" source="node4" target="node7">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="1273.33" y="112.84" as="sourcePoint" />
+        <mxPoint x="1198.22" y="481.69" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="label_edge8" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];" parent="edge8" value="&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt; administra&lt;/font&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;0..*&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;1&lt;/font&gt;&lt;/div&gt;" vertex="1" connectable="0">
+      <mxGeometry as="geometry" relative="1" />
+    </mxCell>
+    <mxCell id="edge9" style="html=1;endArrow=none;dashed=0;endFill=0;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.3;curved=1;exitX=0.470;exitY=1.000;entryX=0.499;entryY=0.000;" parent="1" edge="1" source="node4" target="node8">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="1301.4" y="112.63" as="sourcePoint" />
+        <mxPoint x="1392.28" y="782.2" as="targetPoint" />
+        <Array as="points">
+          <mxPoint x="1304.97" y="120.75" />
+          <mxPoint x="1312.33" y="138.84" />
+          <mxPoint x="1319.33" y="158.01" />
+          <mxPoint x="1320.34" y="156.4" />
+          <mxPoint x="1335.1" y="217.8" />
+          <mxPoint x="1359.14" y="348.1" />
+          <mxPoint x="1372.97" y="457.93" />
+          <mxPoint x="1382.46" y="564.08" />
+          <mxPoint x="1388.42" y="662.19" />
+          <mxPoint x="1391.62" y="747.92" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="label_edge9" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];" parent="edge9" value="&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt; presenta&lt;/font&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;0..*&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;1&lt;/font&gt;&lt;/div&gt;" vertex="1" connectable="0">
+      <mxGeometry as="geometry" relative="1" />
+    </mxCell>
+    <mxCell id="edge4" style="html=1;endArrow=none;dashed=0;endFill=0;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.3;rounded=0;exitX=0.500;exitY=1.000;entryX=0.500;entryY=0.000;" parent="1" edge="1" source="node5" target="node6">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="604.72" y="119.4" as="sourcePoint" />
+        <mxPoint x="604.72" y="197.86" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="label_edge4" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];" parent="edge4" value="&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt; clasifica&lt;/font&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;0..*&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;1&lt;/font&gt;&lt;/div&gt;" vertex="1" connectable="0">
+      <mxGeometry as="geometry" relative="1" />
+    </mxCell>
+    <mxCell id="edge6" style="html=1;endArrow=none;dashed=0;endFill=0;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.3;curved=1;entryX=0.000;entryY=0.434;" parent="1" edge="1" source="node6" target="node7">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="732.16" y="398.66" as="sourcePoint" />
+        <mxPoint x="1077.7" y="491.36" as="targetPoint" />
+        <Array as="points">
+          <mxPoint x="735.82" y="400.77" />
+          <mxPoint x="743.19" y="404.84" />
+          <mxPoint x="750.59" y="408.72" />
+          <mxPoint x="753.53" y="410.32" />
+          <mxPoint x="769.91" y="417.88" />
+          <mxPoint x="795.94" y="428.38" />
+          <mxPoint x="814.92" y="434.31" />
+          <mxPoint x="832.46" y="438.45" />
+          <mxPoint x="849.67" y="441.53" />
+          <mxPoint x="867.69" y="444.27" />
+          <mxPoint x="887.62" y="447.37" />
+          <mxPoint x="911.71" y="451.81" />
+          <mxPoint x="936.73" y="457.39" />
+          <mxPoint x="955.11" y="459.79" />
+          <mxPoint x="972.22" y="460.98" />
+          <mxPoint x="987.79" y="461.61" />
+          <mxPoint x="1002.65" y="462.55" />
+          <mxPoint x="1017.66" y="464.68" />
+          <mxPoint x="1033.64" y="468.88" />
+          <mxPoint x="1055.56" y="478.28" />
+          <mxPoint x="1067.88" y="484.92" />
+          <mxPoint x="1067.8" y="485.02" />
+          <mxPoint x="1071.79" y="487.47" />
+          <mxPoint x="1075.75" y="490.03" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="label_edge6" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];" parent="edge6" value="&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt; tiene&lt;/font&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;0..*&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;1&lt;/font&gt;&lt;/div&gt;" vertex="1" connectable="0">
+      <mxGeometry as="geometry" relative="1" />
+    </mxCell>
+    <mxCell id="edge11" style="html=1;endArrow=none;dashed=0;endFill=0;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.3;rounded=0;exitX=0.307;exitY=1.000;entryX=0.210;entryY=0.000;" parent="1" edge="1" source="node6" target="node9">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="667.7" y="403.29" as="sourcePoint" />
+        <mxPoint x="728.94" y="502.18" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="label_edge11" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];" parent="edge11" value="&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt; registra&lt;/font&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;0..*&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;1&lt;/font&gt;&lt;/div&gt;" vertex="1" connectable="0">
+      <mxGeometry as="geometry" relative="1" />
+    </mxCell>
+    <mxCell id="edge12" style="html=1;endArrow=none;dashed=0;endFill=0;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.3;curved=1;entryX=0.926;entryY=0.000;" parent="1" edge="1" source="node6" target="node10">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="477.41" y="368.55" as="sourcePoint" />
+        <mxPoint x="253.28" y="508.78" as="targetPoint" />
+        <Array as="points">
+          <mxPoint x="455.57" y="380.6" />
+          <mxPoint x="408.58" y="407.48" />
+          <mxPoint x="360.42" y="436.31" />
+          <mxPoint x="304.18" y="472.4" />
+          <mxPoint x="277.27" y="490.8" />
+          <mxPoint x="276.71" y="491.4" />
+          <mxPoint x="267.32" y="498.24" />
+          <mxPoint x="257.93" y="505.23" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="label_edge12" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];" parent="edge12" value="&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt; paga&lt;/font&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;0..*&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;1&lt;/font&gt;&lt;/div&gt;" vertex="1" connectable="0">
+      <mxGeometry as="geometry" relative="1" />
+    </mxCell>
+    <mxCell id="edge13" style="html=1;endArrow=none;dashed=0;endFill=0;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.3;rounded=0;exitX=0.765;exitY=0.000;entryX=0.704;entryY=1.000;" parent="1" edge="1" source="node11" target="node6">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="464.15" y="515.73" as="sourcePoint" />
+        <mxPoint x="528.22" y="418.13" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="label_edge13" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];" parent="edge13" value="&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt; contiene&lt;/font&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;0..*&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;1&lt;/font&gt;&lt;/div&gt;" vertex="1" connectable="0">
+      <mxGeometry as="geometry" relative="1" />
+    </mxCell>
+    <mxCell id="edge15" style="html=1;endArrow=block;dashed=1;endFill=1;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.3;rounded=0;exitX=0.506;exitY=1.000;entryX=0.508;entryY=0.000;" parent="1" edge="1" source="node6" target="node13">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="602.66" y="403.29" as="sourcePoint" />
+        <mxPoint x="599.74" y="546.95" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="label_edge15" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];" parent="edge15" value="&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt; usa&lt;/font&gt;" vertex="1" connectable="0">
+      <mxGeometry as="geometry" relative="1" />
+    </mxCell>
+    <mxCell id="edge10" style="html=1;endArrow=none;dashed=0;endFill=0;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.3;rounded=0;entryX=0.238;entryY=0.000;" parent="1" edge="1" source="node7" target="node8">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="1262.77" y="714.2" as="sourcePoint" />
+        <mxPoint x="1314.89" y="782.34" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="label_edge10" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];" parent="edge10" value="&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt; genera&lt;/font&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;0..*&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;1&lt;/font&gt;&lt;/div&gt;" vertex="1" connectable="0">
+      <mxGeometry as="geometry" relative="1" />
+    </mxCell>
+    <mxCell id="edge16" style="html=1;endArrow=block;dashed=1;endFill=1;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.3;rounded=0;entryX=0.542;entryY=0.000;" parent="1" edge="1" source="node7" target="node14">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="1163.82" y="714.2" as="sourcePoint" />
+        <mxPoint x="1153.74" y="820.65" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="label_edge16" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];" parent="edge16" value="&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt; usa&lt;/font&gt;" vertex="1" connectable="0">
+      <mxGeometry as="geometry" relative="1" />
+    </mxCell>
+  </root>
+</mxGraphModel></diagram></mxfile>

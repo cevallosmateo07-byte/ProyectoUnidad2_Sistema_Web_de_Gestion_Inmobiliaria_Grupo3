@@ -1,0 +1,106 @@
+<mxfile host="app.diagrams.net"><diagram id="DD-01" name="DD-01"><mxGraphModel grid="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="clust1" value="&lt;font style='font-size: 14.0px;' face='DejaVu Sans' color='#000000'&gt;«node» &lt;br/&gt;Droplet DigitalOcean&lt;br/&gt;Ubuntu · 1 vCPU · 1 GB RAM · 25 GB SSD&lt;/font&gt;" style="verticalAlign=top;html=1;rounded=0;labelBackgroundColor=none;strokeColor=#1f3a5f;fillColor=none;strokeWidth=1;dashed=0;" parent="1" vertex="1" connectable="0">
+      <mxGeometry x="36.8" y="175.58000000000004" width="777.0" height="537.37" as="geometry" />
+    </mxCell>
+    <mxCell id="clust2" value="&lt;font style='font-size: 13.0px;' face='DejaVu Sans' color='#000000'&gt;«execution environment» &lt;br/&gt;Docker Engine + Docker Compose&lt;br/&gt;red interna de Docker&lt;/font&gt;" style="verticalAlign=top;html=1;rounded=0;labelBackgroundColor=none;strokeColor=#1f3a5f;fillColor=#f3f6fb;strokeWidth=1;dashed=0;" parent="clust1" vertex="1" connectable="0">
+      <mxGeometry x="8.0" y="41.0" width="531.0" height="488.37" as="geometry" />
+    </mxCell>
+    <mxCell id="node1" value="&lt;font style='font-size: 13.0px;' face='DejaVu Sans' color='#000000'&gt;«device»&lt;br/&gt;Computador del usuario&lt;br/&gt;Navegador web&lt;br/&gt;(Chrome · Firefox · Edge)&lt;/font&gt;" style="shape=cube;boundedLbl=1;backgroundOutline=1;verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=black;fillColor=#ffffff;strokeWidth=1;dashed=0;" parent="1" vertex="1">
+      <mxGeometry x="503.28000000000003" y="63.05000000000007" width="205.0399999999999" height="65.27999999999997" as="geometry" />
+    </mxCell>
+    <mxCell id="node4" value="&lt;font style='font-size: 13.0px;' face='DejaVu Sans' color='#000000'&gt;«container»&lt;br/&gt;Frontend&lt;br/&gt;Nginx (servidor estático) · puerto 8080&lt;br/&gt;«artifact» build de React (dist/)&lt;/font&gt;" style="shape=cube;boundedLbl=1;backgroundOutline=1;verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=black;fillColor=#dbe6f4;strokeWidth=1;dashed=0;" parent="clust2" vertex="1">
+      <mxGeometry x="28.97" y="40.0" width="244.05" height="64.28000000000003" as="geometry" />
+    </mxCell>
+    <mxCell id="node10" value="&lt;font style='font-size: 11.0px;' face='DejaVu Sans' color='#000000'&gt;Ambiente de pruebas: VM Ubuntu Server 22.04 x64&lt;br/&gt;con la misma composición Docker (1 vCPU, 1 GB RAM).&lt;br/&gt;Producción prevista: Droplet DigitalOcean.&lt;/font&gt;" style="shape=note;backgroundOutline=1;verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=black;fillColor=#fff4dc;strokeWidth=1;dashed=0;" parent="1" vertex="1">
+      <mxGeometry x="848.78" y="259.83000000000004" width="334.04999999999995" height="57.78000000000003" as="geometry" />
+    </mxCell>
+    <mxCell id="node2" value="&lt;font style='font-size: 13.0px;' face='DejaVu Sans' color='#000000'&gt;«node»&lt;br/&gt;Servidor de correo&lt;br/&gt;SMTP&lt;/font&gt;" style="shape=cube;boundedLbl=1;backgroundOutline=1;verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=black;fillColor=#ffffff;strokeWidth=1;dashed=0;" parent="1" vertex="1">
+      <mxGeometry x="821.78" y="519.1400000000001" width="166.03999999999996" height="54.27999999999997" as="geometry" />
+    </mxCell>
+    <mxCell id="node3" value="&lt;font style='font-size: 13.0px;' face='DejaVu Sans' color='#000000'&gt;«execution environment»&lt;br/&gt;Apache2&lt;br/&gt;sitios existentes · puertos 80 / 443&lt;br/&gt;(no se modifica)&lt;/font&gt;" style="shape=cube;boundedLbl=1;backgroundOutline=1;verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=black;fillColor=#eeeeee;strokeWidth=1;dashed=0;" parent="clust1" vertex="1">
+      <mxGeometry x="547.23" y="80.5" width="221.53999999999996" height="65.28000000000003" as="geometry" />
+    </mxCell>
+    <mxCell id="node5" value="&lt;font style='font-size: 13.0px;' face='DejaVu Sans' color='#000000'&gt;«container»&lt;br/&gt;Backend&lt;br/&gt;Node.js 20 LTS · red interna (sin puerto público)&lt;br/&gt;«artifact» api-inmobiliaria (Express)&lt;/font&gt;" style="shape=cube;boundedLbl=1;backgroundOutline=1;verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=black;fillColor=#dbe6f4;strokeWidth=1;dashed=0;" parent="clust2" vertex="1">
+      <mxGeometry x="146.97000000000003" y="169.03000000000003" width="292.04999999999995" height="64.27999999999997" as="geometry" />
+    </mxCell>
+    <mxCell id="node6" value="&lt;font style='font-size: 13.0px;' face='DejaVu Sans' color='#000000'&gt;«container»&lt;br/&gt;Base de datos&lt;br/&gt;PostgreSQL 17 · puerto 5432 solo interno&lt;br/&gt;«artifact» esquema de la BD&lt;/font&gt;" style="shape=cube;boundedLbl=1;backgroundOutline=1;verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=black;fillColor=#dbe6f4;strokeWidth=1;dashed=0;" parent="clust2" vertex="1">
+      <mxGeometry x="7.969999999999999" y="297.56000000000006" width="256.05" height="64.27999999999997" as="geometry" />
+    </mxCell>
+    <mxCell id="node9" value="&lt;font style='font-size: 13.0px;' face='DejaVu Sans' color='#000000'&gt;«artifact»&lt;br/&gt;Volumen de archivos&lt;br/&gt;PDF de contratos y comprobantes&lt;/font&gt;" style="shape=mxgraph.office.concepts.folder;outlineConnect=0;align=center;verticalLabelPosition=middle;labelPosition=center;shadow=0;dashed=0;verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=black;fillColor=#fde9c8;strokeWidth=1;dashed=0;" parent="clust2" vertex="1">
+      <mxGeometry x="306.85" y="298.56000000000006" width="216.2999999999999" height="58.27999999999997" as="geometry" />
+    </mxCell>
+    <mxCell id="node8" value="&lt;font style='font-size: 13.0px;' face='DejaVu Sans' color='#000000'&gt;«artifact»&lt;br/&gt;Volumen de datos&lt;br/&gt;datos de PostgreSQL&lt;/font&gt;" style="shape=mxgraph.office.concepts.folder;outlineConnect=0;align=center;verticalLabelPosition=middle;labelPosition=center;shadow=0;dashed=0;verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=black;fillColor=#fde9c8;strokeWidth=1;dashed=0;" parent="clust2" vertex="1">
+      <mxGeometry x="56.349999999999994" y="422.09000000000003" width="159.3" height="58.27999999999997" as="geometry" />
+    </mxCell>
+    <mxCell id="node7" value="&lt;font style='font-size: 13.0px;' face='DejaVu Sans' color='#000000'&gt;«artifact»&lt;br/&gt;docker-compose.yml&lt;br/&gt;define los 3 contenedores&lt;/font&gt;" style="shape=note;backgroundOutline=1;verticalAlign=middle;html=1;rounded=0;labelBackgroundColor=none;strokeColor=black;fillColor=#fde9c8;strokeWidth=1;dashed=0;" parent="clust2" vertex="1">
+      <mxGeometry x="315.85" y="45.5" width="180.2999999999999" height="53.28000000000003" as="geometry" />
+    </mxCell>
+    <mxCell id="edge1" style="html=1;endArrow=none;dashed=0;endFill=0;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=2.2;curved=1;exitX=0.000;exitY=0.832;entryX=0.632;entryY=0.000;" parent="1" edge="1" source="node1" target="node4">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="502.81" y="117.48" as="sourcePoint" />
+        <mxPoint x="228.52" y="256.11" as="targetPoint" />
+        <Array as="points">
+          <mxPoint x="483.65" y="122.24" />
+          <mxPoint x="442.16" y="134.14" />
+          <mxPoint x="399.64" y="148.57" />
+          <mxPoint x="356.21" y="166.6" />
+          <mxPoint x="321.39" y="184.56" />
+          <mxPoint x="292.68" y="203.63" />
+          <mxPoint x="264.12" y="225.36" />
+          <mxPoint x="238.82" y="246.74" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="label_edge1" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];" parent="edge1" value="&lt;font style='font-size: 12.0px;' face='DejaVu Sans' color='#000000'&gt;Internet · HTTP(S) · puerto 8080&lt;/font&gt;" vertex="1" connectable="0">
+      <mxGeometry as="geometry" relative="1" />
+    </mxCell>
+    <mxCell id="edge2" style="html=1;endArrow=none;dashed=0;endFill=0;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.6;rounded=0;exitX=0.643;exitY=1.000;entryX=0.381;entryY=0.000;" parent="1" edge="1" source="node4" target="node5">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="230.9" y="321.12" as="sourcePoint" />
+        <mxPoint x="302.61" y="385.27" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="label_edge2" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];" parent="edge2" value="&lt;font style='font-size: 12.0px;' face='DejaVu Sans' color='#000000'&gt;proxy /api → API REST (JSON)&lt;/font&gt;" vertex="1" connectable="0">
+      <mxGeometry as="geometry" relative="1" />
+    </mxCell>
+    <mxCell id="edge6" style="html=1;endArrow=none;dashed=0;endFill=0;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.6;rounded=0;exitX=0.978;exitY=1.000;entryX=0.000;entryY=0.140;" parent="1" edge="1" source="node5" target="node2">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="479.42" y="450.35" as="sourcePoint" />
+        <mxPoint x="821.57" y="526.71" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="label_edge6" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];" parent="edge6" value="&lt;font style='font-size: 12.0px;' face='DejaVu Sans' color='#000000'&gt;SMTP con TLS&lt;/font&gt;" vertex="1" connectable="0">
+      <mxGeometry as="geometry" relative="1" />
+    </mxCell>
+    <mxCell id="edge3" style="html=1;endArrow=none;dashed=0;endFill=0;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.6;rounded=0;exitX=0.368;exitY=1.000;entryX=0.651;entryY=0.000;" parent="1" edge="1" source="node5" target="node6">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="298.59" y="450.35" as="sourcePoint" />
+        <mxPoint x="220.06" y="513.64" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="label_edge3" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];" parent="edge3" value="&lt;font style='font-size: 12.0px;' face='DejaVu Sans' color='#000000'&gt;SQL&lt;/font&gt;" vertex="1" connectable="0">
+      <mxGeometry as="geometry" relative="1" />
+    </mxCell>
+    <mxCell id="edge5" style="html=1;endArrow=none;dashed=1;endFill=0;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.6;rounded=0;exitX=0.603;exitY=1.000;entryX=0.366;entryY=0.000;" parent="1" edge="1" source="node5" target="node9">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="368.27" y="450.35" as="sourcePoint" />
+        <mxPoint x="434.24" y="518.77" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="label_edge5" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];" parent="edge5" value="&lt;font style='font-size: 12.0px;' face='DejaVu Sans' color='#000000'&gt;guarda / lee&lt;/font&gt;" vertex="1" connectable="0">
+      <mxGeometry as="geometry" relative="1" />
+    </mxCell>
+    <mxCell id="edge4" style="html=1;endArrow=none;dashed=1;endFill=0;startArrow=none;startFill=0;fillColor=black;strokeColor=black;strokeWidth=1.6;rounded=0;exitX=0.500;exitY=1.000;entryX=0.500;entryY=0.000;" parent="1" edge="1" source="node6" target="node8">
+      <mxGeometry as="geometry" relative="1">
+        <mxPoint x="180.8" y="578.89" as="sourcePoint" />
+        <mxPoint x="180.8" y="642.29" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="label_edge4" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];" parent="edge4" value="&lt;font style='font-size: 12.0px;' face='DejaVu Sans' color='#000000'&gt;persiste&lt;/font&gt;" vertex="1" connectable="0">
+      <mxGeometry as="geometry" relative="1" />
+    </mxCell>
+  </root>
+</mxGraphModel></diagram></mxfile>

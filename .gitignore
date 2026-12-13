@@ -1,0 +1,18 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno con valores (solo se versiona .env.example)
+.env
+.env.*
+!.env.example
+
+# Cobertura y registros
+coverage/
+*.log
+
+# Archivos subidos en ejecuciones locales fuera de Docker
+archivos/
+
+# Claves y certificados
+*.pem
+*.key

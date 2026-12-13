@@ -31,6 +31,25 @@ Cliente / docente: Ing. Eleana Inés Jerez Villota.
 
 Los archivos `.drawio` se abren y editan en https://app.diagrams.net/.
 
+## Aplicación (Incremento 1)
+
+La aplicación es web: frontend en HTML, CSS y JavaScript servido por Nginx, API en Node.js con Express y base de datos PostgreSQL 17, en tres servicios de Docker Compose.
+
+1. Copia `.env.example` como `.env` y completa los valores (el archivo `.env` no se sube al repositorio).
+2. Levanta la pila con `docker compose up --build` y abre el sistema en la dirección exacta de `ORIGEN_PERMITIDO`, que debe usar el mismo puerto que `PUERTO_WEB`. Por ejemplo, `http://localhost:8081` si `PUERTO_WEB=8081`; con los valores por defecto, `http://localhost:8080`. Usa `localhost` y no `127.0.0.1`: aunque lleguen al mismo servidor, el navegador los trata como orígenes distintos y la API rechaza el inicio de sesión desde una dirección que no está en `ORIGEN_PERMITIDO` («No tienes permiso para esta acción.»).
+3. Crea el primer administrador con `docker compose exec api npm run crear-admin`.
+4. Pruebas automáticas: `docker compose exec api npm test`. Tiempos de la API con datos de prueba: `docker compose exec api npm run medir`.
+
+### Datos que guarda
+
+- Personas: nombre, cédula, correo y teléfono de propietarios, inquilinos y administradores externos; usuario, rol y hash de la contraseña de quienes acceden al sistema.
+- Propiedades, contratos (fechas, canon, garantía o porcentaje del administrador) y el archivo PDF de cada contrato. Los PDF se guardan en el volumen `archivos` del servicio `api`, fuera de la carpeta pública, y solo se abren a través de la API con sesión y permiso (el administrador y el propietario de la propiedad).
+- En el repositorio y en las demostraciones solo se usan datos ficticios.
+
+### Correo de aviso de vencimiento
+
+Siete días antes del vencimiento de un contrato de arrendamiento, la aplicación envía un correo al inquilino. Si no se configura un servidor SMTP (`SMTP_HOST` vacío), el correo no se envía y queda anotado en el registro interno del servicio `api`. Para enviarlo de verdad, completa `SMTP_HOST`, `SMTP_PUERTO`, `SMTP_USUARIO`, `SMTP_CONTRASENA` y `SMTP_REMITENTE`; la conexión exige TLS.
+
 ## Reglas del repositorio
 
 - Commits descriptivos.

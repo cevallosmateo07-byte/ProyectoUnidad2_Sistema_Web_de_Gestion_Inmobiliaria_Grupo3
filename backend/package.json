@@ -11,7 +11,8 @@
   "scripts": {
     "start": "node src/servidor.js",
     "test": "NODE_ENV=test node --test --test-concurrency=1 --test-reporter=spec \"test/**/*.test.js\"",
-    "crear-admin": "node scripts/crear-admin.js"
+    "crear-admin": "node scripts/crear-admin.js",
+    "medir": "NODE_ENV=test node scripts/medir-tiempos.js"
   },
   "dependencies": {
     "bcryptjs": "3.0.3",
@@ -20,6 +21,8 @@
     "express-session": "1.19.0",
     "helmet": "9.0.0",
     "memorystore": "1.6.8",
+    "multer": "2.5.0",
+    "nodemailer": "10.6.6",
     "pg": "8.23.1"
   }
 }

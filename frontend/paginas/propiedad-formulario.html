@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrar propiedad</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/componentes.css">
+  <script type="module" src="/js/propiedad-formulario.js"></script>
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera" id="cabecera"></header>
+  <div class="aplicacion">
+    <nav class="menu-lateral" id="menu" aria-label="Módulos"></nav>
+    <main class="contenido" id="contenido" tabindex="-1">
+      <div id="aviso-pagina" class="aviso aviso--error" role="alert"></div>
+      <h1 id="titulo">Registrar propiedad</h1>
+
+      <form id="formulario-propiedad" class="formulario" novalidate hidden>
+        <p class="leyenda-obligatorios">Los campos con <span aria-hidden="true">*</span> son obligatorios. Cada dato se revisa al salir del campo.</p>
+        <div id="aviso-formulario" class="aviso aviso--error" role="alert"></div>
+
+        <div class="campo">
+          <label for="nombre">Nombre <span class="obligatorio" aria-hidden="true">*</span></label>
+          <input id="nombre" name="nombre" type="text" autocomplete="off" required minlength="2" maxlength="100"
+                 aria-required="true" aria-describedby="nombre-error"
+                 data-mensaje="Escribe el nombre de la propiedad (de 2 a 100 caracteres).">
+          <p id="nombre-error" class="campo__error" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="id_tipo_propiedad">Tipo <span class="obligatorio" aria-hidden="true">*</span></label>
+          <select id="id_tipo_propiedad" name="id_tipo_propiedad" required aria-required="true"
+                  aria-describedby="id_tipo_propiedad-error" data-mensaje="Elige el tipo de propiedad.">
+            <option value="">Elige un tipo</option>
+          </select>
+          <p id="id_tipo_propiedad-error" class="campo__error" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="ubicacion">Ubicación <span class="obligatorio" aria-hidden="true">*</span></label>
+          <input id="ubicacion" name="ubicacion" type="text" autocomplete="off" required minlength="3" maxlength="200"
+                 aria-required="true" aria-describedby="ubicacion-error"
+                 data-mensaje="Escribe la ubicación (de 3 a 200 caracteres).">
+          <p id="ubicacion-error" class="campo__error" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="metros_cuadrados">Metros cuadrados <span class="obligatorio" aria-hidden="true">*</span></label>
+          <input id="metros_cuadrados" name="metros_cuadrados" type="text" inputmode="decimal" autocomplete="off" required
+                 pattern="\d{1,6}([.,]\d{1,2})?" data-mayor-que="0" aria-required="true"
+                 aria-describedby="metros_cuadrados-ayuda metros_cuadrados-error"
+                 data-mensaje="Escribe los metros cuadrados: un número mayor que 0, con hasta 2 decimales.">
+          <p id="metros_cuadrados-ayuda" class="campo__ayuda">Por ejemplo 72,50.</p>
+          <p id="metros_cuadrados-error" class="campo__error" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="costo_total">Costo total (USD) <span class="obligatorio" aria-hidden="true">*</span></label>
+          <input id="costo_total" name="costo_total" type="text" inputmode="decimal" autocomplete="off" required
+                 pattern="\d{1,10}([.,]\d{1,2})?" aria-required="true"
+                 aria-describedby="costo_total-ayuda costo_total-error"
+                 data-mensaje="Escribe el costo total en dólares: 0 o más, con hasta 2 decimales.">
+          <p id="costo_total-ayuda" class="campo__ayuda">Sin separador de miles; por ejemplo 85000,00.</p>
+          <p id="costo_total-error" class="campo__error" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="anio_adquisicion">Año de adquisición <span class="obligatorio" aria-hidden="true">*</span></label>
+          <input id="anio_adquisicion" name="anio_adquisicion" type="number" inputmode="numeric" required min="1900" step="1"
+                 aria-required="true" aria-describedby="anio_adquisicion-error"
+                 data-mensaje="Escribe el año de adquisición (desde 1900 hasta el año actual).">
+          <p id="anio_adquisicion-error" class="campo__error" aria-live="polite"></p>
+        </div>
+
+        <div class="campo" id="grupo-propietario" hidden>
+          <label for="id_propietario">Propietario <span class="obligatorio" aria-hidden="true">*</span></label>
+          <select id="id_propietario" name="id_propietario" required aria-required="true" disabled
+                  aria-describedby="id_propietario-error" data-mensaje="Elige el propietario.">
+            <option value="">Elige un propietario</option>
+          </select>
+          <p id="id_propietario-error" class="campo__error" aria-live="polite"></p>
+        </div>
+        <p class="campo" id="propietario-en-sesion" hidden></p>
+
+        <fieldset class="campo campo--grupo">
+          <legend>Modalidad de renta <span class="obligatorio" aria-hidden="true">*</span></legend>
+          <div class="opciones">
+            <label class="opcion">
+              <input id="modalidad-tradicional" type="radio" name="modalidad" value="TRADICIONAL" required
+                     data-error="modalidad-error" data-mensaje="Elige la modalidad de renta." aria-describedby="modalidad-error">
+              Tradicional (inquilino con canon mensual)
+            </label>
+            <label class="opcion">
+              <input id="modalidad-temporal" type="radio" name="modalidad" value="TEMPORAL" required
+                     data-error="modalidad-error" data-mensaje="Elige la modalidad de renta." aria-describedby="modalidad-error">
+              Temporal (administrador externo)
+            </label>
+          </div>
+          <p id="modalidad-error" class="campo__error" aria-live="polite"></p>
+          <p id="aviso-modalidad" class="aviso aviso--info" role="status" aria-live="polite"></p>
+        </fieldset>
+
+        <div class="campo">
+          <label class="opcion">
+            <input id="amoblada" name="amoblada" type="checkbox" aria-describedby="amoblada-ayuda">
+            Amoblada
+          </label>
+          <p id="amoblada-ayuda" class="campo__ayuda">Si está amoblada, se habilita su inventario.</p>
+        </div>
+
+        <div class="campo">
+          <label for="caracteristicas">Características de infraestructura</label>
+          <textarea id="caracteristicas" name="caracteristicas" rows="4" maxlength="2000"
+                    aria-describedby="caracteristicas-ayuda caracteristicas-error"
+                    data-mensaje="Las características admiten hasta 2000 caracteres."></textarea>
+          <p id="caracteristicas-ayuda" class="campo__ayuda">Por ejemplo: 2 habitaciones, 1 baño, parqueadero.</p>
+          <p id="caracteristicas-error" class="campo__error" aria-live="polite"></p>
+        </div>
+
+        <div class="formulario__acciones">
+          <button type="submit" class="boton">Guardar propiedad</button>
+          <a id="cancelar" class="boton boton--secundario" href="/paginas/propiedades.html">Cancelar</a>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

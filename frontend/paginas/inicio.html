@@ -18,6 +18,14 @@
       <div id="aviso-pagina" class="aviso aviso--error" role="alert"></div>
       <h1>Inicio</h1>
       <p id="saludo"></p>
+
+      <section id="zona-avisos" class="seccion" aria-labelledby="titulo-avisos" hidden>
+        <h2 id="titulo-avisos">Avisos de vencimiento</h2>
+        <p class="campo__ayuda">Contratos que vencen en los próximos 7 días.</p>
+        <ul id="lista-avisos" class="lista-avisos" aria-busy="true">
+          <li class="tabla__vacia" role="status">Cargando avisos…</li>
+        </ul>
+      </section>
     </main>
   </div>
 </body>

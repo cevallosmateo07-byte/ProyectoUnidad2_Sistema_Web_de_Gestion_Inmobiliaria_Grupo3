@@ -4,6 +4,8 @@ import { RUTAS } from './config.js';
 
 const MENSAJE_RED = 'No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.';
 const MENSAJE_INESPERADO = 'Ocurrió un error inesperado. Inténtalo de nuevo en unos minutos.';
+// Si el proxy corta la subida antes de llegar a la API, la respuesta 413 no trae nuestro JSON.
+const MENSAJE_DEMASIADO_GRANDE = 'El archivo es demasiado grande. Elige un PDF de 10 MB o menos.';
 
 export class ErrorApi extends Error {
   /**
@@ -19,9 +21,9 @@ export class ErrorApi extends Error {
 }
 
 /**
- * @param {'GET' | 'POST' | 'PUT' | 'DELETE'} metodo
+ * @param {'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'} metodo
  * @param {string} ruta ruta bajo /api, por ejemplo '/auth/sesion'
- * @param {unknown} [cuerpo]
+ * @param {unknown} [cuerpo] objeto JSON, o FormData para formularios con archivos
  * @param {{ redirigirSiNoHaySesion?: boolean }} [opciones]
  */
 export async function solicitar(metodo, ruta, cuerpo, opciones = {}) {
@@ -31,7 +33,9 @@ export async function solicitar(metodo, ruta, cuerpo, opciones = {}) {
     credentials: 'same-origin',
     headers: { Accept: 'application/json' },
   };
-  if (cuerpo !== undefined) {
+  if (cuerpo instanceof FormData) {
+    init.body = cuerpo; // el navegador pone el Content-Type multipart con su separador
+  } else if (cuerpo !== undefined) {
     init.headers['Content-Type'] = 'application/json';
     init.body = JSON.stringify(cuerpo);
   }
@@ -58,7 +62,8 @@ export async function solicitar(metodo, ruta, cuerpo, opciones = {}) {
   }
 
   if (!respuesta.ok) {
-    const mensaje = datos && typeof datos.error === 'string' ? datos.error : MENSAJE_INESPERADO;
+    const respaldo = respuesta.status === 413 ? MENSAJE_DEMASIADO_GRANDE : MENSAJE_INESPERADO;
+    const mensaje = datos && typeof datos.error === 'string' ? datos.error : respaldo;
     const campos = datos && datos.campos && typeof datos.campos === 'object' ? datos.campos : {};
     throw new ErrorApi(respuesta.status, mensaje, campos);
   }
@@ -80,4 +85,5 @@ export const api = Object.freeze({
   get: (ruta, opciones) => solicitar('GET', ruta, undefined, opciones),
   post: (ruta, cuerpo, opciones) => solicitar('POST', ruta, cuerpo, opciones),
   put: (ruta, cuerpo, opciones) => solicitar('PUT', ruta, cuerpo, opciones),
+  patch: (ruta, cuerpo, opciones) => solicitar('PATCH', ruta, cuerpo, opciones),
 });

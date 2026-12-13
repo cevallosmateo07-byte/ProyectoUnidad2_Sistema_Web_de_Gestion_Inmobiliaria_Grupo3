@@ -17,6 +17,9 @@ const { verificarOrigen } = require('./middlewares/origen');
 const { requiereSesion } = require('./middlewares/sesion');
 const { crearRutasAuth } = require('./routes/auth');
 const { crearRutasUsuarios } = require('./routes/usuarios');
+const { crearRutasPropiedades } = require('./routes/propiedades');
+const { crearRutasContratos } = require('./routes/contratos');
+const { crearRutasNotificaciones } = require('./routes/notificaciones');
 
 const MemoryStore = createMemoryStore(session);
 
@@ -84,6 +87,9 @@ function crearApp() {
 
   app.use('/api', requiereSesion);
   app.use('/api/usuarios', crearRutasUsuarios({ almacen }));
+  app.use('/api/propiedades', crearRutasPropiedades());
+  app.use('/api/contratos', crearRutasContratos());
+  app.use('/api/notificaciones', crearRutasNotificaciones());
 
   app.use(rutaNoEncontrada);
   app.use(manejadorErrores);

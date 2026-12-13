@@ -1,13 +1,26 @@
 // Ayudas de formulario (comodidad del usuario; la validación que manda es la del servidor).
 // Errores junto a cada campo, enlazados con aria-describedby y anunciados con aria-live.
 
-/** @param {HTMLInputElement | HTMLSelectElement} campo */
+/** @typedef {HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement} Campo */
+
+const SELECTOR_CAMPOS = 'input, select, textarea';
+
+/** El error vive en `#<id>-error`, o en el indicado por `data-error` (grupos de radio). @param {Campo} campo */
 function elementoError(campo) {
-  return document.getElementById(`${campo.id}-error`);
+  return document.getElementById(campo.dataset.error || `${campo.id}-error`);
 }
 
 /**
- * @param {HTMLInputElement | HTMLSelectElement} campo
+ * Regla propia `data-mayor-que`: el número escrito (coma o punto decimal) debe superar ese valor.
+ * @param {Campo} campo
+ */
+function cumpleMayorQue(campo) {
+  if (campo.dataset.mayorQue === undefined || campo.value.trim() === '') return true;
+  return Number(campo.value.trim().replace(',', '.')) > Number(campo.dataset.mayorQue);
+}
+
+/**
+ * @param {Campo} campo
  * @param {string} mensaje
  */
 export function mostrarError(campo, mensaje) {
@@ -16,7 +29,7 @@ export function mostrarError(campo, mensaje) {
   campo.setAttribute('aria-invalid', 'true');
 }
 
-/** @param {HTMLInputElement | HTMLSelectElement} campo */
+/** @param {Campo} campo */
 export function limpiarError(campo) {
   const error = elementoError(campo);
   if (error) error.textContent = '';
@@ -25,7 +38,7 @@ export function limpiarError(campo) {
 
 /**
  * Valida un campo con sus reglas declaradas en el HTML (required, minlength, pattern) y un mensaje propio.
- * @param {HTMLInputElement | HTMLSelectElement} campo
+ * @param {Campo} campo
  * @returns {boolean}
  */
 export function validarCampo(campo) {
@@ -33,7 +46,7 @@ export function validarCampo(campo) {
     limpiarError(campo);
     return true;
   }
-  if (campo.checkValidity()) {
+  if (campo.checkValidity() && cumpleMayorQue(campo)) {
     limpiarError(campo);
     return true;
   }
@@ -47,9 +60,12 @@ export function validarCampo(campo) {
  */
 export function prepararFormulario(formulario) {
   formulario.noValidate = true;
-  const campos = () => Array.from(formulario.querySelectorAll('input, select'));
+  const campos = () => Array.from(formulario.querySelectorAll(SELECTOR_CAMPOS));
   for (const campo of campos()) {
     campo.addEventListener('blur', () => validarCampo(campo));
+    campo.addEventListener('change', () => {
+      if (campo.getAttribute('aria-invalid') === 'true') validarCampo(campo);
+    });
     campo.addEventListener('input', () => {
       if (campo.getAttribute('aria-invalid') === 'true') validarCampo(campo);
     });
@@ -72,11 +88,20 @@ export function prepararFormulario(formulario) {
 export function mostrarErroresDelServidor(formulario, campos) {
   let primero = null;
   for (const [nombre, mensaje] of Object.entries(campos || {})) {
-    const campo = formulario.elements.namedItem(nombre);
-    if (campo instanceof HTMLInputElement || campo instanceof HTMLSelectElement) {
+    let campo = formulario.elements.namedItem(nombre);
+    if (campo instanceof RadioNodeList) campo = campo[0];
+    if (campo instanceof HTMLInputElement || campo instanceof HTMLSelectElement || campo instanceof HTMLTextAreaElement) {
       mostrarError(campo, mensaje);
       if (!primero) primero = campo;
     }
   }
   if (primero) primero.focus();
+}
+
+/**
+ * Quita los errores de todos los campos de un formulario.
+ * @param {HTMLFormElement} formulario
+ */
+export function limpiarErrores(formulario) {
+  for (const campo of formulario.querySelectorAll(SELECTOR_CAMPOS)) limpiarError(campo);
 }

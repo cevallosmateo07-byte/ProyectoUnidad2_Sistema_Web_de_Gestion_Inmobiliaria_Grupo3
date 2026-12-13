@@ -38,7 +38,8 @@ const crearError = Object.freeze({
   sinPermiso: () => new ErrorHttp(403, MENSAJES.sinPermiso),
   noExiste: (mensaje = MENSAJES.noExiste) => new ErrorHttp(404, mensaje),
   conflicto: (mensaje = MENSAJES.conflicto) => new ErrorHttp(409, mensaje),
-  regla: (mensaje) => new ErrorHttp(422, mensaje),
+  regla: (mensaje, campos) => new ErrorHttp(422, mensaje, campos),
+  demasiadoGrande: (mensaje = MENSAJES.demasiadoGrande) => new ErrorHttp(413, mensaje),
 });
 
 /**

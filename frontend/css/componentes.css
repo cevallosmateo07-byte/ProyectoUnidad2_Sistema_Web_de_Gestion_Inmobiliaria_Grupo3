@@ -179,3 +179,187 @@
 .tabla__vacia {
   color: var(--color-texto-secundario);
 }
+
+/* Enlace con forma de botón (acción que navega a otra página) */
+a.boton {
+  text-decoration: none;
+}
+
+/* Encabezado de una vista: título y acción principal */
+.encabezado-vista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-4);
+  margin-bottom: var(--espacio-4);
+}
+
+/* Áreas de texto, grupos de opciones (radio) y casillas */
+.campo textarea {
+  min-height: 96px;
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 1px solid var(--color-borde-campo);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  font: inherit;
+  resize: vertical;
+}
+
+.campo textarea[aria-invalid="true"] {
+  border: 2px solid var(--color-error);
+}
+
+.campo--grupo {
+  border: 0;
+  padding: 0;
+  margin-inline: 0;
+}
+
+.campo--grupo legend {
+  font-weight: var(--peso-fuerte);
+  padding: 0;
+  margin-bottom: var(--espacio-1);
+}
+
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-1) var(--espacio-6);
+}
+
+.opcion {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: 44px;
+  font-weight: var(--peso-normal);
+  cursor: pointer;
+}
+
+.campo .opcion {
+  font-weight: var(--peso-normal);
+}
+
+.opcion input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-acento);
+}
+
+/* Ficha de detalle (pares término y valor) */
+.ficha {
+  display: grid;
+  gap: var(--espacio-3);
+  margin: 0;
+}
+
+.ficha__fila {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) 3fr;
+  gap: var(--espacio-4);
+  padding-bottom: var(--espacio-3);
+  border-bottom: var(--borde);
+}
+
+.ficha dt {
+  font-weight: var(--peso-fuerte);
+  color: var(--color-texto-secundario);
+}
+
+.ficha dd {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .ficha__fila {
+    grid-template-columns: 1fr;
+    gap: var(--espacio-1);
+  }
+}
+
+/* Números en tablas: alineados y con cifras tabulares */
+.tabla td.numero,
+.tabla th.numero {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabla td {
+  overflow-wrap: anywhere;
+}
+
+/* Insignia de estado del contrato: el texto dice el estado; el color solo lo refuerza (aprobado 12/12/2026) */
+.insignia {
+  display: inline-block;
+  padding: 0 var(--espacio-2);
+  border: 1px solid currentColor;
+  border-radius: var(--radio);
+  font-size: var(--texto-pequeno);
+  font-weight: var(--peso-fuerte);
+  line-height: var(--interlineado);
+  white-space: nowrap;
+}
+
+.insignia--vigente {
+  color: var(--color-exito);
+  background: var(--color-exito-fondo);
+}
+
+.insignia--por-iniciar {
+  color: var(--color-aviso);
+  background: var(--color-aviso-fondo);
+}
+
+.insignia--vencido {
+  color: var(--color-error);
+  background: var(--color-error-fondo);
+}
+
+.insignia--terminado {
+  color: var(--color-texto-secundario);
+  background: var(--color-fondo);
+}
+
+/* Diálogo modal nativo (confirmaciones y registros rápidos; aprobado 12/12/2026) */
+.dialogo {
+  width: min(560px, calc(100% - 2 * var(--espacio-4)));
+  max-height: calc(100% - 2 * var(--espacio-4));
+  padding: var(--espacio-6);
+  border: var(--borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+}
+
+.dialogo::backdrop {
+  background: color-mix(in srgb, var(--color-texto) 50%, transparent);
+}
+
+.dialogo h2 {
+  margin-top: 0;
+}
+
+.tabla__acciones {
+  white-space: nowrap;
+}
+
+.tabla__acciones > * + * {
+  margin-left: var(--espacio-2);
+}
+
+/* Lista de avisos de vencimiento en Inicio */
+.lista-avisos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lista-avisos .aviso {
+  margin-bottom: var(--espacio-2);
+}

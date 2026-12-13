@@ -2,7 +2,7 @@
 
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
-const { validar, esquemas } = require('../src/utils/validacion');
+const { validar, validarValor, esquemas } = require('../src/utils/validacion');
 const { ErrorHttp } = require('../src/utils/errores');
 const fecha = require('../src/utils/fecha');
 const { alcancePropiedades } = require('../src/middlewares/duenio');
@@ -13,6 +13,29 @@ const errorDe = (fn) => {
 };
 
 describe('Borde de validación', () => {
+  it('decimal: hasta 2 decimales, sin signos ni notación científica; se devuelve como texto', () => {
+    const regla = { tipo: 'decimal', requerido: true, mayorQue: 0, max: 999999.99, mensaje: 'x' };
+    assert.deepEqual(validarValor(regla, '72.5'), { valor: '72.5' });
+    assert.deepEqual(validarValor(regla, 72.5), { valor: '72.5' });
+    for (const malo of ['0', '0.00', '-1', '1e3', '1.234', '1,5', 'NaN', 'Infinity', '1000000', true, {}]) {
+      assert.ok('error' in validarValor(regla, malo), String(malo));
+    }
+  });
+
+  it('booleano: solo true o false (también como texto, para formularios multipart)', () => {
+    const regla = { tipo: 'booleano', porDefecto: false, mensaje: 'x' };
+    assert.deepEqual(validarValor(regla, true), { valor: true });
+    assert.deepEqual(validarValor(regla, 'false'), { valor: false });
+    assert.deepEqual(validarValor(regla, undefined), { valor: false });
+    for (const malo of ['si', 1, 0, 'TRUE', []]) assert.ok('error' in validarValor(regla, malo), String(malo));
+  });
+
+  it('texto multilínea: admite saltos de línea y tabuladores, no otros caracteres de control', () => {
+    const regla = { tipo: 'texto', multilinea: true, max: 50, mensaje: 'x' };
+    assert.deepEqual(validarValor(regla, 'a\nb\tc'), { valor: 'a\nb\tc' });
+    for (const malo of ['a\u0000b', 'a\u0007b', 'a\u001Bb', 'a\u007Fb']) assert.ok('error' in validarValor(regla, malo));
+  });
+
   it('descarta los campos que no están en el esquema', () => {
     const r = validar(esquemas.login, { usuario: 'Ana.Ejemplo', contrasena: 'x', rol: 'ADMINISTRADOR' });
     assert.deepEqual(r, { usuario: 'ana.ejemplo', contrasena: 'x' });

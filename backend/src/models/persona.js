@@ -20,25 +20,30 @@ async function buscarCredenciales(nombreUsuario) {
 
 /**
  * Lista personas sin datos de credenciales sensibles; `tipo` se deriva de los subtipos.
- * @param {{ limite: number, desplazamiento: number }} opciones
+ * Con `tipo`, solo las de ese tipo (CR-12 propuesto: selección en propiedades y contratos).
+ * @param {{ limite: number, desplazamiento: number, tipo?: string | null }} opciones
  */
-async function listar({ limite, desplazamiento }) {
+async function listar({ limite, desplazamiento, tipo = null }) {
   const { rows } = await consultar(
-    `SELECT p.id_persona, p.nombre, p.cedula, p.correo, p.telefono, p.nombre_usuario, p.rol,
-            CASE
-              WHEN p.rol IS NOT NULL THEN p.rol
-              WHEN pr.id_persona IS NOT NULL THEN 'PROPIETARIO'
-              WHEN i.id_persona IS NOT NULL THEN 'INQUILINO'
-              WHEN ae.id_persona IS NOT NULL THEN 'ADMINISTRADOR_EXTERNO'
-              ELSE 'SIN_TIPO'
-            END AS tipo
-       FROM persona p
-       LEFT JOIN propietario pr ON pr.id_persona = p.id_persona
-       LEFT JOIN inquilino i ON i.id_persona = p.id_persona
-       LEFT JOIN administrador_externo ae ON ae.id_persona = p.id_persona
-      ORDER BY p.nombre, p.id_persona
+    `SELECT id_persona, nombre, cedula, correo, telefono, nombre_usuario, rol, tipo
+       FROM (
+         SELECT p.id_persona, p.nombre, p.cedula, p.correo, p.telefono, p.nombre_usuario, p.rol,
+                CASE
+                  WHEN p.rol IS NOT NULL THEN p.rol
+                  WHEN pr.id_persona IS NOT NULL THEN 'PROPIETARIO'
+                  WHEN i.id_persona IS NOT NULL THEN 'INQUILINO'
+                  WHEN ae.id_persona IS NOT NULL THEN 'ADMINISTRADOR_EXTERNO'
+                  ELSE 'SIN_TIPO'
+                END AS tipo
+           FROM persona p
+           LEFT JOIN propietario pr ON pr.id_persona = p.id_persona
+           LEFT JOIN inquilino i ON i.id_persona = p.id_persona
+           LEFT JOIN administrador_externo ae ON ae.id_persona = p.id_persona
+       ) AS personas
+      WHERE $3::text IS NULL OR tipo = $3
+      ORDER BY nombre, id_persona
       LIMIT $1 OFFSET $2`,
-    [limite, desplazamiento],
+    [limite, desplazamiento, tipo],
   );
   return rows;
 }

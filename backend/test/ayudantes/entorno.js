@@ -3,6 +3,7 @@
 // Ayudantes de prueba: base de pruebas limpia, usuarios de prueba, servidor efímero y cliente con cookie.
 
 const fs = require('node:fs');
+const path = require('node:path');
 const { publico, secretos } = require('../../src/config');
 const db = require('../../src/utils/db');
 const persona = require('../../src/models/persona');
@@ -17,6 +18,8 @@ async function prepararBase({ conSemilla = false } = {}) {
     throw new Error('Las pruebas solo pueden correr contra la base de pruebas.');
   }
   await db.ejecutarScript('DROP SCHEMA IF EXISTS public CASCADE; CREATE SCHEMA public;');
+  // Carpeta temporal de archivos de las pruebas (nunca el volumen real: ver config.archivos).
+  fs.rmSync(publico.archivos.directorio, { recursive: true, force: true });
   await db.ejecutarScript(fs.readFileSync(publico.rutaEsquema, 'utf8'));
   if (conSemilla) await db.ejecutarScript(fs.readFileSync(publico.rutaSemilla, 'utf8'));
 }
@@ -40,6 +43,58 @@ async function crearUsuario(rol, usuario, contrasena = CONTRASENA_PRUEBA) {
     if (rol === 'PROPIETARIO') await persona.crearPropietario(cliente, id);
     return id;
   });
+}
+
+/** Crea un inquilino o un administrador externo (personas sin acceso). */
+async function crearPersona(tipo, nombre, correo = null) {
+  contadorCedula += 1;
+  return db.transaccion(async (cliente) => {
+    const id = await persona.crear(cliente, {
+      nombre,
+      cedula: String(9800000000 + contadorCedula),
+      correo,
+      telefono: null,
+      nombreUsuario: null,
+      contrasenaHash: null,
+      rol: null,
+    });
+    if (tipo === 'INQUILINO') await persona.crearInquilino(cliente, id, null);
+    else await persona.crearAdministradorExterno(cliente, id, null);
+    return id;
+  });
+}
+
+/** Crea una propiedad directamente en la base (sin pasar por la API). */
+async function crearPropiedad(idPropietario, { nombre = 'Propiedad de prueba', modalidad = 'TRADICIONAL', amoblada = false } = {}) {
+  const { rows } = await db.consultar(
+    `INSERT INTO propiedades (nombre, ubicacion, costo_total, metros_cuadrados, amoblada, anio_adquisicion,
+                              modalidad, id_tipo_propiedad, id_propietario)
+     VALUES ($1, 'Calle Ficticia 1', 1000, 50, $2, 2020, $3, 1, $4)
+     RETURNING id_propiedad`,
+    [nombre, amoblada, modalidad, idPropietario],
+  );
+  return rows[0].id_propiedad;
+}
+
+/**
+ * Inserta un contrato directamente (para preparar historiales y estados sin subir archivos).
+ * @param {{ idPropiedad: number, tipo: 'Arrendamiento' | 'Administración', inicio: string, vencimiento: string,
+ *           idInquilino?: number, idAdministrador?: number, estado?: string, archivo?: string }} datos
+ */
+async function insertarContrato(datos) {
+  const esArrendamiento = datos.tipo === 'Arrendamiento';
+  const { rows } = await db.consultar(
+    `INSERT INTO contratos (fecha_firma, fecha_inicio, fecha_vencimiento, garantia, canon_mensual,
+                            porcentaje_comision, estado, archivo_pdf, id_propiedad, id_tipo_contrato,
+                            id_inquilino, id_administrador)
+     VALUES ($1, $1, $2, $3, $3, $4, $5, $6, $7,
+             (SELECT id_tipo_contrato FROM tipo_contrato WHERE nombre = $8), $9, $10)
+     RETURNING id_contrato`,
+    [datos.inicio, datos.vencimiento, esArrendamiento ? 450 : null, esArrendamiento ? null : 20,
+      datos.estado || 'POR_INICIAR', datos.archivo || 'no-existe.pdf', datos.idPropiedad, datos.tipo,
+      esArrendamiento ? datos.idInquilino : null, esArrendamiento ? null : datos.idAdministrador],
+  );
+  return rows[0].id_contrato;
 }
 
 async function iniciarServidor() {
@@ -96,9 +151,57 @@ class Cliente {
     return { estado: respuesta.status, datos, cabeceras: respuesta.headers };
   }
 
+  /**
+   * Envía un formulario multipart (como el navegador) con campos de texto y archivos opcionales.
+   * @param {string} metodo
+   * @param {string} ruta
+   * @param {Record<string, string | number | boolean | undefined>} campos
+   * @param {Array<{ campo?: string, nombre: string, contenido: Buffer | string, tipo?: string }>} [adjuntos]
+   */
+  async enviarFormulario(metodo, ruta, campos, adjuntos = []) {
+    const formulario = new FormData();
+    for (const [nombre, valor] of Object.entries(campos)) {
+      if (valor !== undefined) formulario.append(nombre, String(valor));
+    }
+    for (const adjunto of adjuntos) {
+      const blob = new Blob([adjunto.contenido], { type: adjunto.tipo || 'application/pdf' });
+      formulario.append(adjunto.campo || 'archivo', blob, adjunto.nombre);
+    }
+    const cabeceras = { Accept: 'application/json', Origin: publico.origenesPermitidos[0] };
+    if (this.cookie) cabeceras.Cookie = this.cookie;
+    const respuesta = await fetch(this.url + ruta, { method: metodo, headers: cabeceras, body: formulario });
+    const texto = await respuesta.text();
+    let datos = null;
+    try { datos = texto ? JSON.parse(texto) : null; } catch { datos = texto; }
+    return { estado: respuesta.status, datos, cabeceras: respuesta.headers };
+  }
+
+  /** GET que devuelve el cuerpo en bytes (archivos). */
+  async descargar(ruta) {
+    const cabeceras = {};
+    if (this.cookie) cabeceras.Cookie = this.cookie;
+    const respuesta = await fetch(this.url + ruta, { headers: cabeceras });
+    return { estado: respuesta.status, cuerpo: Buffer.from(await respuesta.arrayBuffer()), cabeceras: respuesta.headers };
+  }
+
   async entrar(usuario, contrasena = CONTRASENA_PRUEBA) {
     return this.pedir('POST', '/api/auth/login', { usuario, contrasena });
   }
 }
 
-module.exports = { prepararBase, crearUsuario, iniciarServidor, Cliente, CONTRASENA_PRUEBA, db };
+/** PDF mínimo válido para las pruebas (se genera aquí: no se versionan binarios). */
+function pdfDePrueba(texto = 'Contrato de prueba') {
+  return Buffer.from(`%PDF-1.4\n1 0 obj\n<< /Title (${texto}) >>\nendobj\ntrailer\n<< /Root 1 0 R >>\n%%EOF\n`, 'latin1');
+}
+
+/** Archivos guardados en la carpeta de contratos de las pruebas. */
+function archivosGuardados() {
+  const carpeta = path.join(publico.archivos.directorio, publico.archivos.carpetaContratos);
+  return fs.existsSync(carpeta) ? fs.readdirSync(carpeta) : [];
+}
+
+module.exports = {
+  pdfDePrueba,
+  archivosGuardados,
+  prepararBase, crearUsuario, crearPersona, crearPropiedad, insertarContrato, iniciarServidor, Cliente, CONTRASENA_PRUEBA, db,
+};

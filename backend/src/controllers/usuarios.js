@@ -6,29 +6,13 @@ const { publico } = require('../config');
 const persona = require('../models/persona');
 const contrasenas = require('../utils/contrasenas');
 const { transaccion } = require('../utils/db');
-const { validar, esquemas, ROLES } = require('../utils/validacion');
-const { ErrorHttp, crearError, registrar } = require('../utils/errores');
-
-/** Valida varios esquemas y junta todos los errores por campo en una sola respuesta 400. */
-function validarVarios(pares) {
-  const resultado = {};
-  let campos = {};
-  for (const [esquema, entrada] of pares) {
-    try {
-      Object.assign(resultado, validar(esquema, entrada));
-    } catch (error) {
-      if (!(error instanceof ErrorHttp) || error.estado !== 400) throw error;
-      campos = { ...campos, ...error.campos };
-    }
-  }
-  if (Object.keys(campos).length > 0) throw crearError.datos(campos);
-  return resultado;
-}
+const { validar, validarVarios, esquemas, ROLES } = require('../utils/validacion');
+const { crearError, registrar } = require('../utils/errores');
 
 async function listar(req, res) {
-  const { pagina } = validar(esquemas.paginacion, req.query);
+  const { pagina, tipo } = validar(esquemas.listaPersonas, req.query);
   const tamano = publico.paginacion.tamano;
-  const filas = await persona.listar({ limite: tamano + 1, desplazamiento: (pagina - 1) * tamano });
+  const filas = await persona.listar({ limite: tamano + 1, desplazamiento: (pagina - 1) * tamano, tipo });
   res.json({ personas: filas.slice(0, tamano), pagina, hayMas: filas.length > tamano });
 }
 

@@ -2,6 +2,9 @@
 
 // Único módulo que lee variables de entorno. Separa valores públicos de secretos.
 
+const os = require('node:os');
+const path = require('node:path');
+
 const entorno = process.env.NODE_ENV || 'development';
 const esPrueba = entorno === 'test';
 
@@ -31,6 +34,7 @@ if (secretoSesion.length < 32) {
 }
 
 const MINUTO = 60 * 1000;
+const MEGABYTE = 1024 * 1024;
 const BASE_DE_PRUEBAS = 'inmobiliaria_test';
 
 const publico = Object.freeze({
@@ -51,13 +55,42 @@ const publico = Object.freeze({
   peticionesApi: Object.freeze({ ventanaMs: MINUTO, maximo: 300 }),
   contrasena: Object.freeze({ costoBcrypt: 12, longitudMinima: 12, bytesMaximos: 72 }),
   paginacion: Object.freeze({ tamano: 50 }),
+  // Archivos subidos (SECURITY.md §20.6, RNF-06): volumen fuera de toda raíz pública. Las pruebas usan una
+  // carpeta temporal para no tocar el volumen real del contenedor.
+  archivos: Object.freeze({
+    directorio: esPrueba ? path.join(os.tmpdir(), 'gi-archivos-prueba') : '/app/archivos',
+    carpetaContratos: 'contratos',
+    tamanoMaximoPdf: 10 * MEGABYTE,
+  }),
+  // Avisos de vencimiento (RF-11, RN-15): siete días antes. La tarea revisa cada hora y envía una sola vez
+  // por contrato mientras la API siga encendida (registro en memoria; riesgo aceptado en DECISIONS).
+  avisos: Object.freeze({ diasAntes: 7, intervaloMs: 60 * MINUTO, primeraRevisionMs: 30 * 1000 }),
+  correo: Object.freeze({ smtpActivo: Boolean(process.env.SMTP_HOST) && !esPrueba }),
   baseDePruebas: BASE_DE_PRUEBAS,
   rutaEsquema: '/app/db/schema.sql',
   rutaSemilla: '/app/db/seed_sintetico.sql',
 });
 
+/**
+ * SMTP solo si se configura SMTP_HOST (fuera de pruebas); entonces el resto es obligatorio y se exige TLS.
+ * Sin SMTP_HOST, los correos van al registro interno (desarrollo).
+ */
+function configuracionSmtp() {
+  if (!process.env.SMTP_HOST || esPrueba) return null;
+  const puerto = Number(process.env.SMTP_PUERTO || 587);
+  if (!Number.isInteger(puerto) || puerto < 1 || puerto > 65535) throw new Error('SMTP_PUERTO no es válido.');
+  return Object.freeze({
+    host: process.env.SMTP_HOST,
+    puerto,
+    usuario: requerida('SMTP_USUARIO'),
+    contrasena: requerida('SMTP_CONTRASENA'),
+    remitente: requerida('SMTP_REMITENTE'),
+  });
+}
+
 const secretos = Object.freeze({
   sesion: secretoSesion,
+  smtp: configuracionSmtp(),
   db: Object.freeze({
     host: process.env.DB_HOST || 'db',
     port: 5432,

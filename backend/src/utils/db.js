@@ -2,9 +2,13 @@
 
 // Única conexión a PostgreSQL. Los modelos reciben un cliente para participar en transacciones.
 
-const { Pool } = require('pg');
+const { Pool, types } = require('pg');
 const { secretos } = require('../config');
 const { registrar } = require('./errores');
+
+// DATE (OID 1082) llega como texto AAAA-MM-DD: convertirlo a Date lo desplazaría según la zona horaria
+// del contenedor. Las fechas del negocio se comparan como texto ISO con la de utils/fecha.js.
+types.setTypeParser(1082, (valor) => valor);
 
 const pool = new Pool({
   ...secretos.db,

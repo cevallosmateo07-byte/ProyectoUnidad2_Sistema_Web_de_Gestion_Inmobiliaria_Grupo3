@@ -1,0 +1,119 @@
+# Salida de npm test · Hito 1 (incluye el sub-paso F) · 12/12/2026 22:25 (hora local)
+# Comando: docker compose exec api npm test (pila local, base inmobiliaria_test, rol de la aplicación con privilegios mínimos)
+
+
+> gestion-inmobiliaria-api@0.1.0 test
+> NODE_ENV=test node --test --test-concurrency=1 --test-reporter=spec "test/**/*.test.js"
+
+▶ Inicio y cierre de sesión (API-01, RF-32, RF-33)
+  ✔ inicia sesión con credenciales válidas y devuelve solo nombre y rol (504.612651ms)
+  ✔ la cookie de sesión es HttpOnly, SameSite=Strict y tiene caducidad (237.804107ms)
+  ✔ el usuario no distingue mayúsculas al iniciar sesión (251.5895ms)
+  ✔ regenera el identificador de sesión al iniciar sesión (sin fijación) (247.463341ms)
+  ✔ un login con una sesión válida previa cambia el id e invalida el anterior (474.739054ms)
+  ✔ un usuario inexistente también pasa por bcrypt y nunca resulta válido (232.41825ms)
+  ✔ un inicio fallido no revela si el usuario existe (472.756929ms)
+  ✔ el rol enviado en el cuerpo se ignora: la sesión toma el rol de la base (236.341135ms)
+  ✔ GET /api/auth/sesion devuelve la persona de la sesión sin datos sensibles (239.511065ms)
+  ✔ el cierre de sesión la destruye en el servidor (238.091373ms)
+  ✔ el límite de intentos bloquea tras 5 fallos, incluso con la contraseña correcta (1301.411577ms)
+  ✔ el límite es por IP y usuario: otro usuario sigue pudiendo entrar (265.140124ms)
+  ✔ variar mayúsculas o espacios del usuario no multiplica los intentos (1198.527148ms)
+  ✔ límite por cuenta: 10 fallos desde IP distintas bloquean la cuenta en cualquier IP (2415.004373ms)
+  ✔ límite por cuenta: el bloqueo de una cuenta no afecta a otra desde la misma IP (237.285393ms)
+  ✔ límite por IP: 20 fallos contra usuarios distintos bloquean esa IP (5015.08321ms)
+  ✔ límite por IP: otra IP sigue pudiendo entrar (237.721285ms)
+  ✔ las peticiones rechazadas por validación (400) no consumen intentos (285.871045ms)
+✔ Inicio y cierre de sesión (API-01, RF-32, RF-33) (15580.632237ms)
+▶ Autorización: sesión, rol y campos prohibidos (SECURITY.md §14)
+  ✔ sin sesión: GET /api/auth/sesion responde 401 (8.077236ms)
+  ✔ sin sesión: POST /api/auth/logout responde 401 (3.044413ms)
+  ✔ sin sesión: GET /api/usuarios responde 401 (1.799946ms)
+  ✔ sin sesión: POST /api/usuarios responde 401 (2.14154ms)
+  ✔ sin sesión: PUT /api/usuarios/1/contrasena responde 401 (3.311513ms)
+  ✔ sin sesión: GET /api/propiedades responde 401 (2.039577ms)
+  ✔ sin sesión: GET /api/ruta-inexistente responde 401 (2.271885ms)
+  ✔ sin sesión: GET /api/salud responde 401 (2.123229ms)
+  ✔ sin sesión: GET /api/SALUD responde 401 (2.218237ms)
+  ✔ rol insuficiente: contador recibe 403 en GET /api/usuarios (261.508158ms)
+  ✔ rol insuficiente: contador recibe 403 en POST /api/usuarios (291.271134ms)
+  ✔ rol insuficiente: contador recibe 403 en PUT /api/usuarios/1/contrasena (268.020176ms)
+  ✔ rol insuficiente: propietario recibe 403 en GET /api/usuarios (263.100337ms)
+  ✔ rol insuficiente: propietario recibe 403 en POST /api/usuarios (293.773154ms)
+  ✔ rol insuficiente: propietario recibe 403 en PUT /api/usuarios/1/contrasena (280.184309ms)
+  ✔ el administrador lista personas sin hashes ni contraseñas (3.698153ms)
+  ✔ el administrador crea un contador; los campos extra se ignoran (254.453278ms)
+  ✔ el contador creado puede iniciar sesión con su rol (259.268124ms)
+  ✔ crear un propietario inserta también su fila en propietario (misma transacción) (272.071671ms)
+  ✔ una persona sin acceso (inquilino) se crea sin credenciales aunque las envíen (7.869557ms)
+  ✔ una cédula repetida responde 409 sin detalles internos (248.367391ms)
+  ✔ restablecer contraseña: la vieja deja de servir, la nueva sirve y se cierran sus sesiones (1054.402057ms)
+  ✔ restablecer contraseña de una persona sin acceso responde 404 (241.412366ms)
+  ✔ restablecer la propia contraseña mantiene la sesión actual (292.743768ms)
+{"fecha":"2026-12-13T03:23:33.050Z","nivel":"error","mensaje":"Escritura rechazada por origen","metodo":"POST","ruta":"/usuarios","origen":"https://sitio-ajeno.ejemplo"}
+  ✔ origen ajeno: una escritura con Origin de otro dominio recibe 403 y no cambia nada (2.464509ms)
+{"fecha":"2026-12-13T03:23:33.326Z","nivel":"error","mensaje":"Escritura rechazada por origen","metodo":"PUT","ruta":"/usuarios/8/contrasena","origen":"http://localhost:8080.atacante.ejemplo"}
+{"fecha":"2026-12-13T03:23:33.328Z","nivel":"error","mensaje":"Escritura rechazada por origen","metodo":"PUT","ruta":"/usuarios/8/contrasena","origen":"http://localhost:8080@atacante.ejemplo"}
+{"fecha":"2026-12-13T03:23:33.329Z","nivel":"error","mensaje":"Escritura rechazada por origen","metodo":"PUT","ruta":"/usuarios/8/contrasena","origen":"http://localhost:80800"}
+{"fecha":"2026-12-13T03:23:33.331Z","nivel":"error","mensaje":"Escritura rechazada por origen","metodo":"PUT","ruta":"/usuarios/8/contrasena","origen":"https://localhost:8080"}
+{"fecha":"2026-12-13T03:23:33.332Z","nivel":"error","mensaje":"Escritura rechazada por origen","metodo":"PUT","ruta":"/usuarios/8/contrasena","origen":"null"}
+{"fecha":"2026-12-13T03:23:33.333Z","nivel":"error","mensaje":"Escritura rechazada por origen","metodo":"PUT","ruta":"/usuarios/8/contrasena","origen":"HTTP://LOCALHOST:8080"}
+  ✔ orígenes engañosos no pueden restablecer una contraseña (CSRF de toma de cuenta) (855.844853ms)
+{"fecha":"2026-12-13T03:23:33.909Z","nivel":"error","mensaje":"Escritura rechazada por origen","metodo":"PATCH","ruta":"/usuarios/1","origen":"https://sitio-ajeno.ejemplo"}
+{"fecha":"2026-12-13T03:23:33.911Z","nivel":"error","mensaje":"Escritura rechazada por origen","metodo":"DELETE","ruta":"/usuarios/1","origen":"https://sitio-ajeno.ejemplo"}
+  ✔ PATCH y DELETE también pasan por el control de origen (7.406265ms)
+  ✔ una escritura denegada por rol no cambia nada (589.072814ms)
+{"fecha":"2026-12-13T03:23:34.505Z","nivel":"error","mensaje":"Escritura rechazada por origen","metodo":"POST","ruta":"/usuarios","origen":null}
+  ✔ origen ausente: una escritura sin cabecera Origin recibe 403 (2.051361ms)
+{"fecha":"2026-12-13T03:23:34.508Z","nivel":"error","mensaje":"Escritura rechazada por origen","metodo":"POST","ruta":"/auth/login","origen":null}
+  ✔ origen ausente también bloquea el inicio de sesión (CSRF de login) (2.666354ms)
+  ✔ las respuestas de la API llevan cabeceras de seguridad (1.793867ms)
+✔ Autorización: sesión, rol y campos prohibidos (SECURITY.md §14) (7251.197161ms)
+▶ Base de datos: esquema v1.2 y semilla sintética desde una base vacía
+  ✔ crea las 13 tablas del MER-02 (4.761727ms)
+  ✔ la semilla no trae contraseñas ni contratos (1.763359ms)
+  ✔ solo usa datos ficticios (cédulas 99…, correos de ejemplo.com) (0.763648ms)
+  ✔ incluye un mes cerrado con quién y cuándo (RNF-03) (1.188665ms)
+  ✔ el inventario solo está en propiedades amobladas (RN-13) (0.956116ms)
+  ✔ el esquema rechaza un segundo reporte en el mismo mes y propiedad (2.823122ms)
+✔ Base de datos: esquema v1.2 y semilla sintética desde una base vacía (85.645646ms)
+▶ Entradas hostiles (SECURITY.md §14)
+  ✔ inyección SQL en el usuario del login: 401 genérico, sin error 500 (285.640798ms)
+  ✔ login con tipos inesperados (objeto, número, arreglo): 400 (7.954838ms)
+  ✔ campos vacíos o solo espacios: 400 con el error junto a cada campo (3.14097ms)
+  ✔ cuerpo de más de 1 MB: 413 sin procesarlo (9.069924ms)
+  ✔ cuerpo justo por encima del límite configurado (100 KB): 413 (3.091671ms)
+  ✔ caracteres de control en campos sin patrón (ocupación, empresa, usuario del login): 400 (16.386148ms)
+  ✔ login sin cuerpo o con otro Content-Type: 400, nunca 500 (4.765849ms)
+  ✔ JSON mal formado: 400 (1.815286ms)
+  ✔ HTML y scripts en el nombre: se rechazan y no se guardan (5.088645ms)
+  ✔ caracteres de control y emojis en el nombre: 400 (12.399613ms)
+  ✔ SQL en un campo de texto libre se guarda como texto, sin efecto (24.813136ms)
+  ✔ nombres con tildes, eñe y apóstrofos se aceptan (7.632619ms)
+  ✔ rutas manipuladas en el identificador (../, texto, negativos, desbordes): 400 (16.273285ms)
+  ✔ paginación con valores hostiles: 400 (7.927408ms)
+  ✔ contraseña corta o de más de 72 bytes: 400 (7.045903ms)
+✔ Entradas hostiles (SECURITY.md §14) (1421.281051ms)
+▶ Borde de validación
+  ✔ descarta los campos que no están en el esquema (6.206453ms)
+  ✔ una entrada que no es objeto se trata como vacía (0.401396ms)
+  ✔ valida la cédula de 10 dígitos (1.112706ms)
+  ✔ los opcionales vacíos quedan en null (0.168242ms)
+  ✔ normaliza el correo y el usuario a minúsculas (0.192193ms)
+  ✔ la contraseña no se recorta y exige al menos 12 caracteres (0.151245ms)
+  ✔ identificador: solo enteros positivos dentro del rango de INTEGER (0.286637ms)
+✔ Borde de validación (9.773461ms)
+▶ Reloj inyectable
+  ✔ fija la fecha de hoy en pruebas y la restaura (0.389509ms)
+✔ Reloj inyectable (0.568834ms)
+▶ Alcance por dueño
+  ✔ administrador ve todo; propietario solo lo suyo; contador y sin sesión, nada (0.203149ms)
+✔ Alcance por dueño (0.40334ms)
+ℹ tests 79
+ℹ suites 7
+ℹ pass 79
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24955.115584

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/componentes.css">
+  <script type="module" src="/js/login.js"></script>
+</head>
+<body>
+  <main class="acceso" id="contenido">
+    <p class="acceso__marca" data-producto></p>
+    <section class="acceso__panel" aria-labelledby="titulo-acceso">
+      <h1 id="titulo-acceso">Iniciar sesión</h1>
+      <p class="acceso__ayuda">Acceso según el rol: administrador, propietario o contador.</p>
+
+      <div id="aviso-acceso" class="aviso aviso--error" role="alert" aria-live="assertive"></div>
+
+      <form id="formulario-acceso" class="formulario" novalidate>
+        <p class="leyenda-obligatorios">Los campos con <span aria-hidden="true">*</span> son obligatorios.</p>
+
+        <div class="campo">
+          <label for="usuario">Usuario <span class="obligatorio" aria-hidden="true">*</span></label>
+          <input id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none"
+                 spellcheck="false" required maxlength="40" aria-required="true"
+                 aria-describedby="usuario-error" data-mensaje="Escribe tu usuario.">
+          <p id="usuario-error" class="campo__error" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="contrasena">Contraseña <span class="obligatorio" aria-hidden="true">*</span></label>
+          <input id="contrasena" name="contrasena" type="password" autocomplete="current-password"
+                 required maxlength="200" aria-required="true"
+                 aria-describedby="contrasena-error" data-mensaje="Escribe tu contraseña.">
+          <p id="contrasena-error" class="campo__error" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" class="boton boton--ancho">Ingresar</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

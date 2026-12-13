@@ -1,0 +1,53 @@
+/* Tokens visuales del proyecto. Única fuente de colores, tipografía y espaciado. */
+:root {
+  /* Acento */
+  --color-acento: #1D4E89;
+  --color-acento-hover: #163C6A;
+  --color-sobre-acento: #FFFFFF;
+
+  /* Neutros */
+  --color-texto: #1F2933;
+  --color-texto-secundario: #4B5563;
+  --color-fondo: #F4F5F7;
+  --color-superficie: #FFFFFF;
+  --color-borde-campo: #6B7280;
+  --color-separador: #D1D5DB;
+
+  /* Estados (siempre con texto) */
+  --color-error: #B42318;
+  --color-error-fondo: #FEF3F2;
+  --color-exito: #067647;
+  --color-exito-fondo: #ECFDF3;
+  --color-aviso: #93370D;
+  --color-aviso-fondo: #FFFAEB;
+
+  /* Foco visible */
+  --foco-ancho: 2px;
+  --foco-separacion: 2px;
+  --foco-color: var(--color-acento);
+
+  /* Tipografía */
+  --fuente: system-ui, "Segoe UI", Roboto, sans-serif;
+  --peso-normal: 400;
+  --peso-fuerte: 600;
+  --texto-base: 1rem;
+  --texto-pequeno: 0.875rem;
+  --texto-titulo: 1.5rem;
+  --texto-subtitulo: 1.125rem;
+  --interlineado: 1.5;
+
+  /* Espaciado: múltiplos de 4 px */
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 12px;
+  --espacio-4: 16px;
+  --espacio-6: 24px;
+  --espacio-8: 32px;
+  --espacio-12: 48px;
+
+  /* Forma */
+  --radio: 4px;
+  --borde: 1px solid var(--color-separador);
+  --ancho-menu: 240px;
+  --ancho-formulario: 480px;
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Usuarios y personas</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/componentes.css">
+  <script type="module" src="/js/usuarios.js"></script>
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera" id="cabecera"></header>
+  <div class="aplicacion">
+    <nav class="menu-lateral" id="menu" aria-label="Módulos"></nav>
+    <main class="contenido" id="contenido" tabindex="-1">
+      <div id="aviso-pagina" class="aviso aviso--error" role="alert"></div>
+      <h1>Usuarios y personas</h1>
+
+      <div id="zona-administrador" hidden>
+        <div id="aviso-resultado" class="aviso aviso--exito" role="status" aria-live="polite"></div>
+
+        <section class="seccion" aria-labelledby="titulo-registrar">
+          <h2 id="titulo-registrar">Registrar persona</h2>
+          <form id="formulario-persona" class="formulario" novalidate>
+            <p class="leyenda-obligatorios">Los campos con <span aria-hidden="true">*</span> son obligatorios.</p>
+            <div id="aviso-persona" class="aviso aviso--error" role="alert"></div>
+
+            <div class="campo">
+              <label for="tipo">Tipo de persona <span class="obligatorio" aria-hidden="true">*</span></label>
+              <select id="tipo" name="tipo" required aria-required="true" aria-describedby="tipo-ayuda tipo-error"
+                      data-mensaje="Elige el tipo de persona.">
+                <option value="">Elige un tipo</option>
+                <option value="PROPIETARIO">Propietario (con acceso)</option>
+                <option value="CONTADOR">Contador (con acceso)</option>
+                <option value="ADMINISTRADOR">Administrador (con acceso)</option>
+                <option value="INQUILINO">Inquilino (sin acceso)</option>
+                <option value="ADMINISTRADOR_EXTERNO">Administrador externo (sin acceso)</option>
+              </select>
+              <p id="tipo-ayuda" class="campo__ayuda">Inquilinos y administradores externos no inician sesión.</p>
+              <p id="tipo-error" class="campo__error" aria-live="polite"></p>
+            </div>
+
+            <div class="campo">
+              <label for="nombre">Nombre completo <span class="obligatorio" aria-hidden="true">*</span></label>
+              <input id="nombre" name="nombre" type="text" autocomplete="off" required minlength="2" maxlength="120"
+                     pattern="[\p{L}\p{M}][\p{L}\p{M} .'\-]*" aria-required="true" aria-describedby="nombre-error"
+                     data-mensaje="Escribe el nombre completo (solo letras, espacios, puntos, apóstrofos y guiones).">
+              <p id="nombre-error" class="campo__error" aria-live="polite"></p>
+            </div>
+
+            <div class="campo">
+              <label for="cedula">Cédula <span class="obligatorio" aria-hidden="true">*</span></label>
+              <input id="cedula" name="cedula" type="text" inputmode="numeric" autocomplete="off" required
+                     pattern="\d{10}" maxlength="10" aria-required="true" aria-describedby="cedula-error"
+                     data-mensaje="La cédula debe tener 10 dígitos.">
+              <p id="cedula-error" class="campo__error" aria-live="polite"></p>
+            </div>
+
+            <div class="campo">
+              <label for="correo">Correo</label>
+              <input id="correo" name="correo" type="email" autocomplete="off" maxlength="120"
+                     aria-describedby="correo-error" data-mensaje="Escribe un correo válido, por ejemplo nombre@ejemplo.com.">
+              <p id="correo-error" class="campo__error" aria-live="polite"></p>
+            </div>
+
+            <div class="campo">
+              <label for="telefono">Teléfono</label>
+              <input id="telefono" name="telefono" type="tel" autocomplete="off" pattern="[0-9+ \-]{7,15}" maxlength="15"
+                     aria-describedby="telefono-error"
+                     data-mensaje="El teléfono debe tener entre 7 y 15 dígitos (se permiten +, espacios y guiones).">
+              <p id="telefono-error" class="campo__error" aria-live="polite"></p>
+            </div>
+
+            <div class="campo" data-solo="INQUILINO" hidden>
+              <label for="ocupacion">Ocupación</label>
+              <input id="ocupacion" name="ocupacion" type="text" autocomplete="off" maxlength="80"
+                     aria-describedby="ocupacion-error" data-mensaje="La ocupación admite hasta 80 caracteres.">
+              <p id="ocupacion-error" class="campo__error" aria-live="polite"></p>
+            </div>
+
+            <div class="campo" data-solo="ADMINISTRADOR_EXTERNO" hidden>
+              <label for="empresa">Empresa</label>
+              <input id="empresa" name="empresa" type="text" autocomplete="off" maxlength="120"
+                     aria-describedby="empresa-error" data-mensaje="La empresa admite hasta 120 caracteres.">
+              <p id="empresa-error" class="campo__error" aria-live="polite"></p>
+            </div>
+
+            <div data-solo="ACCESO" hidden>
+              <div class="campo">
+                <label for="nombre_usuario">Usuario <span class="obligatorio" aria-hidden="true">*</span></label>
+                <input id="nombre_usuario" name="nombre_usuario" type="text" autocomplete="off" autocapitalize="none"
+                       spellcheck="false" required pattern="[a-z0-9._\-]{3,40}" maxlength="40" aria-required="true"
+                       aria-describedby="nombre_usuario-ayuda nombre_usuario-error"
+                       data-mensaje="El usuario debe tener de 3 a 40 caracteres: letras minúsculas, números, punto, guion o guion bajo.">
+                <p id="nombre_usuario-ayuda" class="campo__ayuda">Letras minúsculas, números, punto, guion o guion bajo.</p>
+                <p id="nombre_usuario-error" class="campo__error" aria-live="polite"></p>
+              </div>
+
+              <div class="campo">
+                <label for="contrasena">Contraseña inicial <span class="obligatorio" aria-hidden="true">*</span></label>
+                <input id="contrasena" name="contrasena" type="password" autocomplete="new-password" required
+                       minlength="12" aria-required="true" aria-describedby="contrasena-ayuda contrasena-error"
+                       data-mensaje="La contraseña debe tener al menos 12 caracteres.">
+                <p id="contrasena-ayuda" class="campo__ayuda">Al menos 12 caracteres. Entrégala a la persona por un medio privado.</p>
+                <p id="contrasena-error" class="campo__error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="formulario__acciones">
+              <button type="submit" class="boton">Guardar persona</button>
+              <button type="reset" class="boton boton--secundario">Cancelar</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="seccion" aria-labelledby="titulo-restablecer">
+          <h2 id="titulo-restablecer">Restablecer contraseña</h2>
+          <form id="formulario-contrasena" class="formulario" novalidate>
+            <div id="aviso-contrasena" class="aviso aviso--error" role="alert"></div>
+            <div class="campo">
+              <label for="id_usuario">Usuario <span class="obligatorio" aria-hidden="true">*</span></label>
+              <select id="id_usuario" name="id_usuario" required aria-required="true" aria-describedby="id_usuario-error"
+                      data-mensaje="Elige el usuario.">
+                <option value="">Elige un usuario</option>
+              </select>
+              <p id="id_usuario-error" class="campo__error" aria-live="polite"></p>
+            </div>
+            <div class="campo">
+              <label for="contrasena_nueva">Contraseña nueva <span class="obligatorio" aria-hidden="true">*</span></label>
+              <input id="contrasena_nueva" name="contrasena" type="password" autocomplete="new-password" required
+                     minlength="12" aria-required="true" aria-describedby="contrasena_nueva-error"
+                     data-mensaje="La contraseña debe tener al menos 12 caracteres.">
+              <p id="contrasena_nueva-error" class="campo__error" aria-live="polite"></p>
+            </div>
+            <div class="formulario__acciones">
+              <button type="submit" class="boton">Restablecer contraseña</button>
+              <button type="reset" class="boton boton--secundario">Cancelar</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="seccion" aria-labelledby="titulo-lista">
+          <h2 id="titulo-lista">Personas registradas</h2>
+          <div class="tabla-contenedor">
+            <table class="tabla">
+              <caption class="solo-lectores">Personas registradas con su tipo y usuario</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Nombre</th>
+                  <th scope="col">Cédula</th>
+                  <th scope="col">Tipo</th>
+                  <th scope="col">Usuario</th>
+                  <th scope="col">Correo</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpo-tabla"></tbody>
+            </table>
+          </div>
+          <div class="formulario__acciones">
+            <button type="button" id="pagina-anterior" class="boton boton--secundario" hidden>Página anterior</button>
+            <button type="button" id="pagina-siguiente" class="boton boton--secundario" hidden>Página siguiente</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -49,9 +49,31 @@ Salida completa: `pruebas-2026-12-16.txt` (239 pruebas, 239 correctas, 0 fallida
 | El mismo ingreso con 20 + 11 noches | «Ingreso de diciembre de 2026 registrado.»; el botón pasa a «Corregir ingreso» |
 | Consola del navegador | Solo el 400 provocado a propósito; ya no aparece el 404 de `/favicon.ico` |
 
+## Capturas de pantalla (16/12/2026)
+
+Tomadas por el equipo en `http://localhost:8081` con la cuenta «Administradora Demo» y solo datos ficticios.
+
+**Para el RV**
+
+| Captura | Qué muestra |
+|---|---|
+| `2026-12-16_inventario.png` | Inventario de Departamento Centro 2B: 5 ítems, uno dado de baja con «Registrar reposición»; «Valor del equipamiento activo: $1.590,00» (2 × 380 + 60 + 450 + 320; el ítem dado de baja no cuenta) |
+| `2026-12-16_egreso_comprobante.png` | Casa Norte, diciembre de 2026: «Egreso de luz registrado en diciembre de 2026.»; egreso de $30,00 pendiente, con «Abrir PDF» y «Marcar pagado» |
+| `2026-12-16_comprobante_abierto.png` | El comprobante de ese egreso abierto en otra pestaña. Es un PDF ficticio que dice «Contrato de prueba – datos ficticios»: se usó como comprobante de la luz solo para probar la subida y la apertura |
+| `2026-12-16_mes_cerrado.png` | Casa Norte, octubre de 2026: «Mes cerrado: solo consulta.», sin botones de registro ni acciones; ingresos $450,00, egresos $59,55 ($38,40 + $21,15), pendiente $0,00 |
+
+**Para el RVAL (los tres escenarios)**
+
+| Escenario | Captura | Resultado |
+|---|---|---|
+| 1. Registrar una propiedad | `2026-12-16_RVAL1_propiedad_registrada.png` | «Propiedad guardada.»; detalle de «Local Prueba Sur» (casa, 100,00 m², $800,00, 2010, tradicional, amoblada, de Propietario Demo) |
+| 2. Registrar un contrato y ver su aviso | `2026-12-16_RVAL2_contrato_aviso.png` | En «Inicio», «Avisos de vencimiento» incluye «Local Prueba Sur: contrato de arrendamiento que vence en 4 días (20/12/2026).» |
+| 3. Registrar movimientos y ver los totales | `2026-12-16_RVAL3_movimientos_totales.png` | Casa Norte, diciembre de 2026: ingreso de $450,00 (cobrado) y egreso de luz de $30,00 (pendiente); «Ingresos: $450,00 · Egresos: $30,00 (pendiente de pago: $30,00)». Es la misma pantalla que `2026-12-16_egreso_comprobante.png` |
+
+**Observación de las capturas:** en el inventario, la columna «Fecha» parte el año en dos líneas («10/01/202» y «6»). Es un defecto de presentación sin efecto en los datos; queda pendiente de corregir.
+
 ## Pendiente de comprobación manual (el equipo)
 
-- Capturas de pantalla para el RV y el RVAL (inventario, egreso con comprobante, mes cerrado y totales).
 - Uso solo con teclado y con lector de pantalla en las dos pantallas nuevas.
 - Apertura de comprobantes JPG y PNG en otros navegadores (Firefox, Edge).
 - Opinión del cliente en el RVAL.

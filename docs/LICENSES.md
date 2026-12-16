@@ -13,7 +13,7 @@ El código del proyecto se distribuye bajo la licencia Apache 2.0 (`LICENSE`).
 | pg | 8.23.1 | MIT | Conexión con PostgreSQL |
 | bcryptjs | 3.0.3 | BSD-3-Clause | Hash de contraseñas |
 | helmet | 9.0.0 | MIT | Cabeceras de seguridad HTTP |
-| multer | 2.5.0 | MIT | Recepción de los contratos en PDF (formularios multipart) |
+| multer | 2.5.0 | MIT | Recepción de los contratos en PDF y de los comprobantes de egresos (formularios multipart) |
 | nodemailer | 10.6.6 | MIT-0 | Correo de aviso de vencimiento por SMTP con TLS |
 
 ## Dependencias transitivas

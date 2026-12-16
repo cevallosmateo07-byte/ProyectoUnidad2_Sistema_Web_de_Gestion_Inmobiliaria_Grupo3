@@ -1,0 +1,4 @@
+# Salida de npm audit · Hito 3 · 16/12/2026 22:50 (hora de Ecuador)
+# Comando: docker compose exec api npm audit --omit=dev
+
+found 0 vulnerabilities

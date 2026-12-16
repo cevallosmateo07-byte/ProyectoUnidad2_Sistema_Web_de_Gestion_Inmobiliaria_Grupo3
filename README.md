@@ -39,11 +39,20 @@ La aplicación es web: frontend en HTML, CSS y JavaScript servido por Nginx, API
 2. Levanta la pila con `docker compose up --build` y abre el sistema en la dirección exacta de `ORIGEN_PERMITIDO`, que debe usar el mismo puerto que `PUERTO_WEB`. Por ejemplo, `http://localhost:8081` si `PUERTO_WEB=8081`; con los valores por defecto, `http://localhost:8080`. Usa `localhost` y no `127.0.0.1`: aunque lleguen al mismo servidor, el navegador los trata como orígenes distintos y la API rechaza el inicio de sesión desde una dirección que no está en `ORIGEN_PERMITIDO` («No tienes permiso para esta acción.»).
 3. Crea el primer administrador con `docker compose exec api npm run crear-admin`.
 4. Pruebas automáticas: `docker compose exec api npm test`. Tiempos de la API con datos de prueba: `docker compose exec api npm run medir`.
+5. Para consultar la base con un cliente como pgAdmin, PostgreSQL se publica solo en el propio equipo, en `127.0.0.1` y el puerto `PUERTO_DB` (por defecto, 5433). Si el cliente corre en otro contenedor de Docker, usa el host `host.docker.internal`. Conéctate con el rol de la aplicación (`APP_DB_USER`), no con el superusuario.
+
+### Módulos
+
+- **Propiedades y contratos:** registro de propiedades, modalidad de renta, contratos con su PDF y avisos de vencimiento.
+- **Inventario:** ítems de las propiedades amobladas, cambio de estado y valor del equipamiento activo (no cuenta los ítems dados de baja).
+- **Ingresos y egresos:** un ingreso por propiedad y mes (canon cobrado en renta tradicional; reservas, noches e ingreso bruto en renta temporal) y egresos con comprobante en PDF, JPG o PNG. Los egresos cuentan en el mes de su fecha de emisión. Un mes cerrado solo admite consulta.
 
 ### Datos que guarda
 
 - Personas: nombre, cédula, correo y teléfono de propietarios, inquilinos y administradores externos; usuario, rol y hash de la contraseña de quienes acceden al sistema.
 - Propiedades, contratos (fechas, canon, garantía o porcentaje del administrador) y el archivo PDF de cada contrato. Los PDF se guardan en el volumen `archivos` del servicio `api`, fuera de la carpeta pública, y solo se abren a través de la API con sesión y permiso (el administrador y el propietario de la propiedad).
+- Inventario de las propiedades amobladas: descripción, categoría, cantidad, precio unitario, estado, fecha y observaciones.
+- Ingresos del mes y egresos con su tipo, monto, fechas, estado de pago y comprobante. Los comprobantes se guardan en el mismo volumen `archivos` y solo se abren a través de la API con sesión y permiso (administrador, contador y propietario de la propiedad).
 - En el repositorio y en las demostraciones solo se usan datos ficticios.
 
 ### Correo de aviso de vencimiento

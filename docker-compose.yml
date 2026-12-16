@@ -9,6 +9,9 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD}
       APP_DB_USER: ${APP_DB_USER:?Define APP_DB_USER}
       APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Define APP_DB_PASSWORD}
+    # Solo en el propio equipo (127.0.0.1), para consultar la base con un cliente como pgAdmin; nunca en la red.
+    ports:
+      - "127.0.0.1:${PUERTO_DB:-5433}:5432"
     volumes:
       - datos_db:/var/lib/postgresql/data
       - ./db/init/00_base_pruebas.sql:/docker-entrypoint-initdb.d/00_base_pruebas.sql:ro

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventario</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/componentes.css">
+  <script type="module" src="/js/inventario.js"></script>
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera" id="cabecera"></header>
+  <div class="aplicacion">
+    <nav class="menu-lateral" id="menu" aria-label="Módulos"></nav>
+    <main class="contenido" id="contenido" tabindex="-1">
+      <div id="aviso-pagina" class="aviso aviso--error" role="alert"></div>
+      <div id="aviso-resultado" class="aviso aviso--exito" role="status" aria-live="polite" tabindex="-1"></div>
+      <div class="encabezado-vista">
+        <h1 id="titulo-inventario" tabindex="-1">Inventario</h1>
+        <button type="button" id="registrar-item" class="boton" hidden>Registrar ítem</button>
+      </div>
+
+      <section id="zona-inventario" class="seccion" aria-labelledby="titulo-lista" hidden>
+        <div class="filtros">
+          <div class="campo">
+            <label for="propiedad">Propiedad amoblada</label>
+            <select id="propiedad" aria-describedby="propiedad-ayuda">
+              <option value="">Elige una propiedad</option>
+            </select>
+            <p id="propiedad-ayuda" class="campo__ayuda">El inventario solo se lleva en propiedades amobladas.</p>
+          </div>
+        </div>
+
+        <p id="valor-activo" class="totales" role="status" aria-live="polite" hidden></p>
+
+        <h2 id="titulo-lista">Ítems</h2>
+        <div class="tabla-contenedor">
+          <table class="tabla" id="tabla" aria-busy="false">
+            <caption class="solo-lectores">Ítems del inventario con su cantidad, precio, estado y fecha</caption>
+            <thead>
+              <tr>
+                <th scope="col">Descripción</th>
+                <th scope="col">Categoría</th>
+                <th scope="col" class="numero">Cantidad</th>
+                <th scope="col" class="numero">Precio unitario</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Observaciones</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla">
+              <tr><td colspan="8" class="tabla__vacia">Elige una propiedad para ver su inventario.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <dialog id="dialogo-item" class="dialogo" aria-labelledby="item-titulo">
+        <h2 id="item-titulo">Registrar ítem</h2>
+        <form id="formulario-item" novalidate>
+          <p class="leyenda-obligatorios">Los campos con <span aria-hidden="true">*</span> son obligatorios. Cada dato se revisa al salir del campo.</p>
+          <div id="aviso-item" class="aviso aviso--error" role="alert"></div>
+          <div class="campo">
+            <label for="descripcion">Descripción <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input id="descripcion" name="descripcion" type="text" autocomplete="off" required minlength="2" maxlength="120"
+                   aria-required="true" aria-describedby="descripcion-error"
+                   data-mensaje="Escribe la descripción del ítem (de 2 a 120 caracteres).">
+            <p id="descripcion-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="categoria">Categoría <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input id="categoria" name="categoria" type="text" autocomplete="off" required minlength="2" maxlength="40"
+                   list="categorias" aria-required="true" aria-describedby="categoria-ayuda categoria-error"
+                   data-mensaje="Escribe la categoría (de 2 a 40 caracteres).">
+            <datalist id="categorias">
+              <option value="Muebles"></option>
+              <option value="Electrodomésticos"></option>
+              <option value="Electrónica"></option>
+              <option value="Cocina"></option>
+              <option value="Decoración"></option>
+              <option value="Ropa de cama"></option>
+            </datalist>
+            <p id="categoria-ayuda" class="campo__ayuda">Por ejemplo: Muebles, Electrodomésticos o Cocina.</p>
+            <p id="categoria-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="cantidad">Cantidad <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input id="cantidad" name="cantidad" type="text" inputmode="numeric" autocomplete="off" required
+                   pattern="[1-9]\d{0,5}" aria-required="true" aria-describedby="cantidad-error"
+                   data-mensaje="Escribe la cantidad: un número entero mayor que 0.">
+            <p id="cantidad-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="precio_unitario">Precio unitario (USD) <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input id="precio_unitario" name="precio_unitario" type="text" inputmode="decimal" autocomplete="off" required
+                   pattern="\d{1,10}([.,]\d{1,2})?" aria-required="true" aria-describedby="precio_unitario-error"
+                   data-mensaje="Escribe el precio unitario en dólares: 0 o más, con hasta 2 decimales.">
+            <p id="precio_unitario-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="estado">Estado <span class="obligatorio" aria-hidden="true">*</span></label>
+            <select id="estado" name="estado" required aria-required="true" aria-describedby="estado-error"
+                    data-mensaje="Elige el estado del ítem.">
+              <option value="NUEVO">Nuevo</option>
+              <option value="BUENO">Bueno</option>
+              <option value="REGULAR">Regular</option>
+              <option value="DANADO">Dañado</option>
+            </select>
+            <p id="estado-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="fecha">Fecha</label>
+            <input id="fecha" name="fecha" type="date" min="1900-01-01" aria-describedby="fecha-ayuda fecha-error"
+                   data-mensaje="Escribe la fecha del ítem (dd/mm/aaaa); no puede ser posterior a hoy.">
+            <p id="fecha-ayuda" class="campo__ayuda">Si la dejas vacía, se usa la fecha de hoy.</p>
+            <p id="fecha-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="observaciones">Observaciones</label>
+            <textarea id="observaciones" name="observaciones" maxlength="1000" aria-describedby="observaciones-error"
+                      data-mensaje="Las observaciones admiten hasta 1000 caracteres."></textarea>
+            <p id="observaciones-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <div class="formulario__acciones">
+            <button type="submit" class="boton" id="item-guardar">Guardar ítem</button>
+            <button type="button" class="boton boton--secundario" data-cerrar>Cancelar</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="dialogo-estado" class="dialogo" aria-labelledby="estado-titulo">
+        <h2 id="estado-titulo">Cambiar estado</h2>
+        <dl class="ficha" id="estado-resumen"></dl>
+        <form id="formulario-estado" novalidate>
+          <div id="aviso-estado" class="aviso aviso--error" role="alert"></div>
+          <div class="campo">
+            <label for="nuevo-estado">Nuevo estado <span class="obligatorio" aria-hidden="true">*</span></label>
+            <select id="nuevo-estado" name="estado" required aria-required="true"
+                    aria-describedby="nuevo-estado-ayuda nuevo-estado-error" data-mensaje="Elige el nuevo estado del ítem.">
+              <option value="NUEVO">Nuevo</option>
+              <option value="BUENO">Bueno</option>
+              <option value="REGULAR">Regular</option>
+              <option value="DANADO">Dañado</option>
+              <option value="DADO_DE_BAJA">Dado de baja</option>
+            </select>
+            <p id="nuevo-estado-ayuda" class="campo__ayuda" aria-live="polite">La fecha del ítem pasa a ser la de hoy.</p>
+            <p id="nuevo-estado-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="nuevas-observaciones">Observaciones</label>
+            <textarea id="nuevas-observaciones" name="observaciones" maxlength="1000"
+                      aria-describedby="nuevas-observaciones-ayuda nuevas-observaciones-error"
+                      data-mensaje="Las observaciones admiten hasta 1000 caracteres."></textarea>
+            <p id="nuevas-observaciones-ayuda" class="campo__ayuda">Reemplazan a las anteriores.</p>
+            <p id="nuevas-observaciones-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <div class="formulario__acciones">
+            <button type="submit" class="boton" id="estado-guardar">Guardar cambio</button>
+            <button type="button" class="boton boton--secundario" data-cerrar>Cancelar</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+</body>
+</html>

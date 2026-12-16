@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrar contrato</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/componentes.css">
+  <script type="module" src="/js/contrato-formulario.js"></script>
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera" id="cabecera"></header>
+  <div class="aplicacion">
+    <nav class="menu-lateral" id="menu" aria-label="Módulos"></nav>
+    <main class="contenido" id="contenido" tabindex="-1">
+      <div id="aviso-pagina" class="aviso aviso--error" role="alert"></div>
+      <h1>Registrar contrato</h1>
+
+      <form id="formulario-contrato" class="formulario" novalidate hidden>
+        <p class="leyenda-obligatorios">Los campos con <span aria-hidden="true">*</span> son obligatorios. Cada dato se revisa al salir del campo.</p>
+        <div id="aviso-formulario" class="aviso aviso--error" role="alert"></div>
+
+        <div class="campo">
+          <label for="id_propiedad">Propiedad <span class="obligatorio" aria-hidden="true">*</span></label>
+          <select id="id_propiedad" name="id_propiedad" required aria-required="true"
+                  aria-describedby="id_propiedad-ayuda id_propiedad-error" data-mensaje="Elige la propiedad.">
+            <option value="">Elige una propiedad</option>
+          </select>
+          <p id="id_propiedad-ayuda" class="campo__ayuda" aria-live="polite"></p>
+          <p id="id_propiedad-error" class="campo__error" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="tipo">Tipo de contrato <span class="obligatorio" aria-hidden="true">*</span></label>
+          <select id="tipo" name="tipo" required aria-required="true" aria-describedby="tipo-ayuda tipo-error"
+                  data-mensaje="Elige el tipo de contrato.">
+            <option value="">Elige un tipo</option>
+            <option value="ARRENDAMIENTO">Arrendamiento (renta tradicional)</option>
+            <option value="ADMINISTRACION">Administración (renta temporal)</option>
+          </select>
+          <p id="tipo-ayuda" class="campo__ayuda">Debe coincidir con la modalidad actual de la propiedad.</p>
+          <p id="tipo-error" class="campo__error" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="fecha_firma">Fecha de firma <span class="obligatorio" aria-hidden="true">*</span></label>
+          <input id="fecha_firma" name="fecha_firma" type="date" required min="1900-01-01" max="2100-12-31"
+                 aria-required="true" aria-describedby="fecha_firma-error" data-mensaje="Escribe la fecha de firma (dd/mm/aaaa).">
+          <p id="fecha_firma-error" class="campo__error" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="fecha_inicio">Fecha de inicio <span class="obligatorio" aria-hidden="true">*</span></label>
+          <input id="fecha_inicio" name="fecha_inicio" type="date" required min="1900-01-01" max="2100-12-31"
+                 aria-required="true" aria-describedby="fecha_inicio-error" data-mensaje="Escribe la fecha de inicio (dd/mm/aaaa).">
+          <p id="fecha_inicio-error" class="campo__error" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="fecha_vencimiento">Fecha de vencimiento <span class="obligatorio" aria-hidden="true">*</span></label>
+          <input id="fecha_vencimiento" name="fecha_vencimiento" type="date" required min="1900-01-01" max="2100-12-31"
+                 aria-required="true" aria-describedby="fecha_vencimiento-error"
+                 data-mensaje="Escribe la fecha de vencimiento (dd/mm/aaaa); no puede ser anterior a la de inicio.">
+          <p id="fecha_vencimiento-error" class="campo__error" aria-live="polite"></p>
+        </div>
+
+        <fieldset class="campo campo--grupo grupo-tipo" data-tipo="ARRENDAMIENTO" hidden>
+          <legend>Datos de arrendamiento</legend>
+          <div class="campo">
+            <label for="id_inquilino">Inquilino <span class="obligatorio" aria-hidden="true">*</span></label>
+            <select id="id_inquilino" name="id_inquilino" required aria-required="true"
+                    aria-describedby="id_inquilino-ayuda id_inquilino-error" data-mensaje="Elige el inquilino.">
+              <option value="">Elige un inquilino</option>
+            </select>
+            <p id="id_inquilino-ayuda" class="campo__ayuda">El inquilino necesita correo: le llega el aviso de vencimiento.</p>
+            <p id="id_inquilino-error" class="campo__error" aria-live="polite"></p>
+            <button type="button" class="boton boton--secundario" data-registrar="INQUILINO">Registrar inquilino</button>
+          </div>
+          <div class="campo">
+            <label for="canon_mensual">Canon mensual (USD) <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input id="canon_mensual" name="canon_mensual" type="text" inputmode="decimal" autocomplete="off" required
+                   pattern="\d{1,10}([.,]\d{1,2})?" data-mayor-que="0" aria-required="true"
+                   aria-describedby="canon_mensual-error"
+                   data-mensaje="Escribe el canon mensual en dólares: mayor que 0, con hasta 2 decimales.">
+            <p id="canon_mensual-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="garantia">Garantía (USD) <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input id="garantia" name="garantia" type="text" inputmode="decimal" autocomplete="off" required
+                   pattern="\d{1,10}([.,]\d{1,2})?" aria-required="true" aria-describedby="garantia-error"
+                   data-mensaje="Escribe la garantía en dólares: 0 o más, con hasta 2 decimales.">
+            <p id="garantia-error" class="campo__error" aria-live="polite"></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="campo campo--grupo grupo-tipo" data-tipo="ADMINISTRACION" hidden>
+          <legend>Datos de administración (sin garantía)</legend>
+          <div class="campo">
+            <label for="id_administrador">Administrador externo <span class="obligatorio" aria-hidden="true">*</span></label>
+            <select id="id_administrador" name="id_administrador" required aria-required="true"
+                    aria-describedby="id_administrador-error" data-mensaje="Elige el administrador externo.">
+              <option value="">Elige un administrador externo</option>
+            </select>
+            <p id="id_administrador-error" class="campo__error" aria-live="polite"></p>
+            <button type="button" class="boton boton--secundario" data-registrar="ADMINISTRADOR_EXTERNO">Registrar administrador externo</button>
+          </div>
+          <div class="campo">
+            <label for="porcentaje_comision">Porcentaje del administrador <span class="obligatorio" aria-hidden="true">*</span></label>
+            <select id="porcentaje_comision" name="porcentaje_comision" required aria-required="true"
+                    aria-describedby="porcentaje_comision-error" data-mensaje="Elige el porcentaje del administrador: 20 %, 25 % o 30 %.">
+              <option value="">Elige un porcentaje</option>
+              <option value="20">20 %</option>
+              <option value="25">25 %</option>
+              <option value="30">30 %</option>
+            </select>
+            <p id="porcentaje_comision-error" class="campo__error" aria-live="polite"></p>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="archivo">Archivo del contrato (PDF) <span class="obligatorio" aria-hidden="true">*</span></label>
+          <input id="archivo" name="archivo" type="file" accept="application/pdf,.pdf" required aria-required="true"
+                 aria-describedby="archivo-ayuda archivo-error" data-mensaje="Adjunta el contrato firmado en PDF.">
+          <p id="archivo-ayuda" class="campo__ayuda">Solo PDF, de 10 MB como máximo.</p>
+          <p id="archivo-error" class="campo__error" aria-live="polite"></p>
+        </div>
+
+        <p class="aviso aviso--info">El estado se asigna solo según las fechas: Por iniciar o Vigente.</p>
+
+        <div class="formulario__acciones">
+          <button type="submit" class="boton">Guardar contrato</button>
+          <a class="boton boton--secundario" href="/paginas/contratos.html">Cancelar</a>
+        </div>
+      </form>
+
+      <dialog id="dialogo-persona" class="dialogo" aria-labelledby="persona-titulo">
+        <h2 id="persona-titulo">Registrar inquilino</h2>
+        <form id="formulario-persona" novalidate>
+          <p class="leyenda-obligatorios">Los campos con <span aria-hidden="true">*</span> son obligatorios.</p>
+          <div id="aviso-persona" class="aviso aviso--error" role="alert"></div>
+          <div class="campo">
+            <label for="persona-nombre">Nombre completo <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input id="persona-nombre" name="nombre" type="text" autocomplete="off" required minlength="2" maxlength="120"
+                   pattern="[\p{L}\p{M}][\p{L}\p{M} .'\-]*" aria-required="true" aria-describedby="persona-nombre-error"
+                   data-mensaje="Escribe el nombre completo (solo letras, espacios, puntos, apóstrofos y guiones).">
+            <p id="persona-nombre-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="persona-cedula">Cédula <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input id="persona-cedula" name="cedula" type="text" inputmode="numeric" autocomplete="off" required
+                   pattern="\d{10}" maxlength="10" aria-required="true" aria-describedby="persona-cedula-error"
+                   data-mensaje="La cédula debe tener 10 dígitos.">
+            <p id="persona-cedula-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="persona-correo">Correo <span class="obligatorio" id="persona-correo-marca" aria-hidden="true">*</span></label>
+            <input id="persona-correo" name="correo" type="email" autocomplete="off" maxlength="120" required
+                   aria-describedby="persona-correo-error" data-mensaje="Escribe un correo válido, por ejemplo nombre@ejemplo.com.">
+            <p id="persona-correo-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <div class="formulario__acciones">
+            <button type="submit" class="boton" id="persona-guardar">Guardar inquilino</button>
+            <button type="button" class="boton boton--secundario" id="persona-cancelar">Cancelar</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+</body>
+</html>

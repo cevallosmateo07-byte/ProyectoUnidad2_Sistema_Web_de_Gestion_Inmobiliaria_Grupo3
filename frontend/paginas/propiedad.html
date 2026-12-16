@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle de la propiedad</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/componentes.css">
+  <script type="module" src="/js/propiedad.js"></script>
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera" id="cabecera"></header>
+  <div class="aplicacion">
+    <nav class="menu-lateral" id="menu" aria-label="Módulos"></nav>
+    <main class="contenido" id="contenido" tabindex="-1">
+      <div id="aviso-pagina" class="aviso aviso--error" role="alert"></div>
+      <div id="aviso-resultado" class="aviso aviso--exito" role="status" aria-live="polite"></div>
+      <p><a href="/paginas/propiedades.html">Volver a propiedades</a></p>
+
+      <div id="zona-detalle" hidden>
+        <div class="encabezado-vista">
+          <h1 id="titulo">Propiedad</h1>
+          <a id="editar" class="boton" href="#">Editar propiedad</a>
+        </div>
+
+        <section class="seccion" aria-labelledby="titulo-datos">
+          <h2 id="titulo-datos">Datos generales</h2>
+          <dl class="ficha" id="ficha"></dl>
+        </section>
+
+        <section class="seccion" aria-labelledby="titulo-contratos">
+          <div class="encabezado-vista">
+            <h2 id="titulo-contratos">Contratos</h2>
+            <a id="registrar-contrato" class="boton boton--secundario" href="/paginas/contrato-formulario.html" hidden>Registrar contrato</a>
+          </div>
+          <p class="campo__ayuda">Todos los contratos de la propiedad, del más reciente al más antiguo. El estado se calcula con la fecha de hoy.</p>
+          <div class="tabla-contenedor">
+            <table class="tabla">
+              <caption class="solo-lectores">Historial de contratos de la propiedad</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Tipo</th>
+                  <th scope="col">Inquilino o administrador</th>
+                  <th scope="col">Inicio</th>
+                  <th scope="col">Vencimiento</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col">Archivo</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpo-contratos"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="seccion" aria-labelledby="titulo-modalidades">
+          <h2 id="titulo-modalidades">Historial de modalidades</h2>
+          <p class="campo__ayuda">Cada cambio de modalidad se registra con un contrato nuevo.</p>
+          <div class="tabla-contenedor">
+            <table class="tabla">
+              <caption class="solo-lectores">Modalidades de renta de la propiedad con sus fechas</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Modalidad</th>
+                  <th scope="col">Desde</th>
+                  <th scope="col">Hasta</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpo-modalidades"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Registro interno del correo de aviso · Hito 2 · 13/12/2026 (hora UTC en cada línea)
+# Comando: docker compose logs api | Select-String "API en marcha|Correo|Aviso de vencimiento"
+# Contexto: contrato ficticio n.º 1 que vence el 20/12/2026 (a 7 días); revisión 30 s después de docker compose restart; sin SMTP configurado.
+
+{"fecha":"2026-12-13T05:09:42.596Z","nivel":"info","mensaje":"API en marcha","puerto":3000,"entorno":"production","correo":"registro"}
+{"fecha":"2026-12-13T05:10:12.600Z","nivel":"info","mensaje":"Correo (registro interno, sin SMTP)","para":"i***@ejemplo.com","asunto":"Su contrato de arrendamiento vence el 20/12/2026"}
+{"fecha":"2026-12-13T05:10:12.600Z","nivel":"info","mensaje":"Aviso de vencimiento enviado","idContrato":1,"modo":"registro"}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Propiedades</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/componentes.css">
+  <script type="module" src="/js/propiedades.js"></script>
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera" id="cabecera"></header>
+  <div class="aplicacion">
+    <nav class="menu-lateral" id="menu" aria-label="Módulos"></nav>
+    <main class="contenido" id="contenido" tabindex="-1">
+      <div id="aviso-pagina" class="aviso aviso--error" role="alert"></div>
+      <div class="encabezado-vista">
+        <h1>Propiedades</h1>
+        <a id="registrar" class="boton" href="/paginas/propiedad-formulario.html" hidden>Registrar propiedad</a>
+      </div>
+
+      <section id="zona-lista" class="seccion" aria-labelledby="titulo-lista" hidden>
+        <h2 id="titulo-lista" class="solo-lectores">Listado de propiedades</h2>
+        <div class="tabla-contenedor">
+          <table class="tabla" aria-busy="true" id="tabla">
+            <caption class="solo-lectores">Propiedades con su tipo, ubicación y modalidad de renta</caption>
+            <thead>
+              <tr id="encabezados">
+                <th scope="col">Nombre</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Ubicación</th>
+                <th scope="col">Modalidad</th>
+                <th scope="col">Amoblada</th>
+                <th scope="col" data-solo-admin hidden>Propietario</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla">
+              <tr><td colspan="6" class="tabla__vacia" role="status">Cargando propiedades…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="formulario__acciones">
+          <button type="button" id="pagina-anterior" class="boton boton--secundario" hidden>Página anterior</button>
+          <button type="button" id="pagina-siguiente" class="boton boton--secundario" hidden>Página siguiente</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

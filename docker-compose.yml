@@ -1,0 +1,79 @@
+name: gestion-inmobiliaria
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Define POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:?Define POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD}
+      APP_DB_USER: ${APP_DB_USER:?Define APP_DB_USER}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Define APP_DB_PASSWORD}
+    # Solo en el propio equipo (127.0.0.1), para consultar la base con un cliente como pgAdmin; nunca en la red.
+    ports:
+      - "127.0.0.1:${PUERTO_DB:-5433}:5432"
+    volumes:
+      - datos_db:/var/lib/postgresql/data
+      - ./db/init/00_base_pruebas.sql:/docker-entrypoint-initdb.d/00_base_pruebas.sql:ro
+      - ./db/init/05_rol_aplicacion.sh:/docker-entrypoint-initdb.d/05_rol_aplicacion.sh:ro
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/10_schema.sql:ro
+      - ./db/seed_sintetico.sql:/docker-entrypoint-initdb.d/20_seed_sintetico.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    mem_limit: 384m
+    restart: unless-stopped
+
+  api:
+    build: ./backend
+    environment:
+      DB_HOST: db
+      POSTGRES_DB: ${POSTGRES_DB:?Define POSTGRES_DB}
+      # La API usa el rol de privilegios mínimos; la contraseña del superusuario no entra en este contenedor.
+      APP_DB_USER: ${APP_DB_USER:?Define APP_DB_USER}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Define APP_DB_PASSWORD}
+      SESSION_SECRET: ${SESSION_SECRET:?Define SESSION_SECRET}
+      ORIGEN_PERMITIDO: ${ORIGEN_PERMITIDO:-http://localhost:8080}
+      HTTPS_ACTIVO: ${HTTPS_ACTIVO:-false}
+      ADMIN_USUARIO: ${ADMIN_USUARIO:-}
+      ADMIN_CONTRASENA: ${ADMIN_CONTRASENA:-}
+      ADMIN_NOMBRE: ${ADMIN_NOMBRE:-}
+      ADMIN_CEDULA: ${ADMIN_CEDULA:-}
+      ADMIN_CORREO: ${ADMIN_CORREO:-}
+      # Correo de avisos (opcional): sin SMTP_HOST, los correos quedan en el registro interno.
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PUERTO: ${SMTP_PUERTO:-}
+      SMTP_USUARIO: ${SMTP_USUARIO:-}
+      SMTP_CONTRASENA: ${SMTP_CONTRASENA:-}
+      SMTP_REMITENTE: ${SMTP_REMITENTE:-}
+    volumes:
+      - archivos:/app/archivos
+      - ./db:/app/db:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/salud').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${PUERTO_WEB:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    mem_limit: 64m
+    restart: unless-stopped
+
+volumes:
+  datos_db:
+  archivos:

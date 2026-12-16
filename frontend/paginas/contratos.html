@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contratos</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/componentes.css">
+  <script type="module" src="/js/contratos.js"></script>
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera" id="cabecera"></header>
+  <div class="aplicacion">
+    <nav class="menu-lateral" id="menu" aria-label="Módulos"></nav>
+    <main class="contenido" id="contenido" tabindex="-1">
+      <div id="aviso-pagina" class="aviso aviso--error" role="alert"></div>
+      <div id="aviso-resultado" class="aviso aviso--exito" role="status" aria-live="polite" tabindex="-1"></div>
+      <div class="encabezado-vista">
+        <h1 id="titulo-contratos" tabindex="-1">Contratos vigentes</h1>
+        <a id="registrar" class="boton" href="/paginas/contrato-formulario.html" hidden>Registrar contrato</a>
+      </div>
+
+      <section id="zona-lista" class="seccion" aria-labelledby="titulo-lista" hidden>
+        <h2 id="titulo-lista" class="solo-lectores">Contratos vigentes</h2>
+        <p class="campo__ayuda">Solo se listan los contratos vigentes hoy. Los demás (por iniciar, vencidos y terminados) están en el historial de cada propiedad.</p>
+        <div class="tabla-contenedor">
+          <table class="tabla" id="tabla" aria-busy="true">
+            <caption class="solo-lectores">Contratos vigentes con su propiedad, partes y fechas</caption>
+            <thead>
+              <tr>
+                <th scope="col">Propiedad</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Inquilino o administrador</th>
+                <th scope="col">Inicio</th>
+                <th scope="col">Vencimiento</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla">
+              <tr><td colspan="7" class="tabla__vacia" role="status">Cargando contratos…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="formulario__acciones">
+          <button type="button" id="pagina-anterior" class="boton boton--secundario" hidden>Página anterior</button>
+          <button type="button" id="pagina-siguiente" class="boton boton--secundario" hidden>Página siguiente</button>
+        </div>
+      </section>
+
+      <dialog id="dialogo-terminar" class="dialogo" aria-labelledby="dialogo-titulo" aria-describedby="dialogo-descripcion">
+        <h2 id="dialogo-titulo">¿Terminar este contrato?</h2>
+        <p id="dialogo-descripcion">El contrato pasará a Terminado y se conservará en el historial de la propiedad. Esta acción no se puede deshacer.</p>
+        <dl class="ficha" id="dialogo-resumen"></dl>
+        <div id="dialogo-error" class="aviso aviso--error" role="alert"></div>
+        <div class="formulario__acciones">
+          <button type="button" id="confirmar-terminar" class="boton">Terminar contrato</button>
+          <button type="button" id="cancelar-terminar" class="boton boton--secundario">Cancelar</button>
+        </div>
+      </dialog>
+    </main>
+  </div>
+</body>
+</html>

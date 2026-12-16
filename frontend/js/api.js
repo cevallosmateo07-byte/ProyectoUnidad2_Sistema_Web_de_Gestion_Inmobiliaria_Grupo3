@@ -5,7 +5,7 @@ import { RUTAS } from './config.js';
 const MENSAJE_RED = 'No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.';
 const MENSAJE_INESPERADO = 'Ocurrió un error inesperado. Inténtalo de nuevo en unos minutos.';
 // Si el proxy corta la subida antes de llegar a la API, la respuesta 413 no trae nuestro JSON.
-const MENSAJE_DEMASIADO_GRANDE = 'El archivo es demasiado grande. Elige un PDF de 10 MB o menos.';
+const MENSAJE_DEMASIADO_GRANDE = 'El archivo es demasiado grande. Elige uno de 10 MB o menos.';
 
 export class ErrorApi extends Error {
   /**

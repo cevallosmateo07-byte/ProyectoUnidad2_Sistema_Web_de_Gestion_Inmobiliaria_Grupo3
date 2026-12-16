@@ -10,8 +10,8 @@ export const MODULOS = Object.freeze([
   { id: 'propiedades', texto: 'Propiedades', ruta: RUTAS.propiedades, roles: ['ADMINISTRADOR', 'PROPIETARIO'], disponible: true },
   // El propietario ve sus contratos en el detalle de cada propiedad (API-03 es solo de administrador).
   { id: 'contratos', texto: 'Contratos', ruta: RUTAS.contratos, roles: ['ADMINISTRADOR'], disponible: true },
-  { id: 'inventario', texto: 'Inventario', ruta: '/paginas/inventario.html', roles: ['ADMINISTRADOR', 'PROPIETARIO'], disponible: false },
-  { id: 'movimientos', texto: 'Ingresos y egresos', ruta: '/paginas/movimientos.html', roles: TODOS, disponible: false },
+  { id: 'inventario', texto: 'Inventario', ruta: RUTAS.inventario, roles: ['ADMINISTRADOR', 'PROPIETARIO'], disponible: true },
+  { id: 'movimientos', texto: 'Ingresos y egresos', ruta: RUTAS.movimientos, roles: TODOS, disponible: true },
   { id: 'usuarios', texto: 'Usuarios y personas', ruta: RUTAS.usuarios, roles: ['ADMINISTRADOR'], disponible: true },
 ]);
 

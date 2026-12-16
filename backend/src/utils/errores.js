@@ -28,6 +28,8 @@ class ErrorHttp extends Error {
     super(mensaje);
     this.estado = estado;
     this.campos = campos;
+    /** @type {Record<string, unknown> | undefined} datos extra solo para el registro interno (nunca se responden) */
+    this.registro = undefined;
   }
 }
 
@@ -43,17 +45,96 @@ const crearError = Object.freeze({
 });
 
 /**
+ * Destino de las líneas del registro. En pruebas solo se escriben los errores; las pruebas pueden reemplazar
+ * `escribir` para leer lo que se registra.
+ */
+const salida = {
+  /**
+   * @param {'info' | 'aviso' | 'error'} nivel
+   * @param {string} linea
+   */
+  escribir(nivel, linea) {
+    if (process.env.NODE_ENV === 'test' && nivel !== 'error') return;
+    if (nivel === 'error') console.error(linea);
+    else if (nivel === 'aviso') console.warn(linea);
+    else console.log(linea);
+  },
+};
+
+/**
  * Registro interno en una línea JSON. Nunca recibe contraseñas, hashes, cookies ni cuerpos completos.
- * @param {'info' | 'error'} nivel
+ * @param {'info' | 'aviso' | 'error'} nivel
  * @param {string} mensaje
  * @param {Record<string, unknown>} [datos]
  */
 function registrar(nivel, mensaje, datos = {}) {
-  if (process.env.NODE_ENV === 'test' && nivel === 'info') return;
-  const linea = JSON.stringify({ fecha: new Date().toISOString(), nivel, mensaje, ...datos });
-  if (nivel === 'error') console.error(linea);
-  else console.log(linea);
+  // Los campos base van después: un dato extra no puede pisar la fecha, el nivel ni el mensaje.
+  // El registro nunca debe cambiar la respuesta: si algo falla al escribirlo, se avisa por stderr y se sigue.
+  let linea;
+  try {
+    linea = JSON.stringify({ ...datos, fecha: new Date().toISOString(), nivel, mensaje });
+  } catch (fallo) {
+    linea = JSON.stringify({
+      fecha: new Date().toISOString(), nivel: 'error', mensaje: 'Registro no serializable', original: mensaje,
+      motivo: fallo && fallo.name,
+    });
+  }
+  try {
+    salida.escribir(nivel, linea);
+  } catch {
+    process.stderr.write(`${linea}\n`);
+  }
 }
+
+/** Ruta sin la consulta y con tope de longitud (la ruta la escribe el cliente). */
+const rutaParaRegistro = (req) => String(req.originalUrl || req.url || '').split('?')[0].slice(0, 200);
+
+/**
+ * Evento de seguridad (SECURITY.md §17): quién (persona de la sesión; null si el control va antes de leerla,
+ * como el origen o el límite general), qué ruta y desde qué IP. Nunca recibe contraseñas, cookies ni cuerpos.
+ * @param {string} evento
+ * @param {import('express').Request} req
+ * @param {Record<string, unknown>} [datos] datos extra; no pueden pisar los campos base
+ * @param {'aviso' | 'error'} [nivel]
+ */
+function registrarSeguridad(evento, req, datos = {}, nivel = 'aviso') {
+  const usuario = req.session && req.session.usuario;
+  registrar(nivel, evento, {
+    ...datos,
+    seguridad: true,
+    persona: usuario && Number.isInteger(usuario.idPersona) ? usuario.idPersona : null,
+    metodo: req.method,
+    ruta: rutaParaRegistro(req),
+    ip: req.ip || null,
+  });
+}
+
+/**
+ * Manejador para los límites de peticiones (express-rate-limit): responde 429 con el mensaje dado y registra el
+ * evento **una vez por clave y ventana**, para que una ráfaga no llene el registro (cada 429 escribiría una línea).
+ * @param {string | ((req: import('express').Request) => string)} mensaje
+ * @param {string} limite nombre del límite alcanzado
+ */
+function responderLimite(mensaje, limite) {
+  /** @type {Map<string, number>} clave → fin de la ventana ya registrada (ms); identifica la ventana */
+  const registradas = new Map();
+  return function limiteAlcanzado(req, res) {
+    const info = req.rateLimit;
+    const ahora = Date.now();
+    const clave = info && typeof info.key === 'string' ? info.key : '';
+    const fin = info && info.resetTime instanceof Date ? info.resetTime.getTime() : ahora + 60 * 1000;
+    if (registradas.get(clave) !== fin) {
+      for (const [otra, finOtra] of registradas) if (finOtra <= ahora) registradas.delete(otra);
+      registradas.set(clave, fin);
+      registrarSeguridad('Límite de peticiones alcanzado', req, { estado: 429, limite });
+    }
+    res.status(429).json({ error: typeof mensaje === 'function' ? mensaje(req) : mensaje });
+  };
+}
+
+/** Error de PostgreSQL: trae un código SQLSTATE de cinco caracteres y una gravedad. */
+const esErrorDeBase = (error) => Boolean(error) && typeof error.severity === 'string'
+  && typeof error.code === 'string' && /^[0-9A-Z]{5}$/.test(error.code);
 
 function rutaNoEncontrada(req, res) {
   res.status(404).json({ error: MENSAJES.noExiste });
@@ -67,6 +148,12 @@ function manejadorErrores(error, req, res, next) {
     return;
   }
   if (error instanceof ErrorHttp) {
+    if (error.estado === 403) {
+      // Un rechazo por origen suele ser un ORIGEN_PERMITIDO mal configurado: va como error para que se vea.
+      const porOrigen = error.registro && error.registro.motivo === 'origen';
+      registrarSeguridad(porOrigen ? 'Escritura rechazada por origen' : 'Acceso denegado', req,
+        { estado: 403, ...error.registro }, porOrigen ? 'error' : 'aviso');
+    }
     const cuerpo = { error: error.message };
     if (error.campos) cuerpo.campos = error.campos;
     res.status(error.estado).json(cuerpo);
@@ -89,14 +176,34 @@ function manejadorErrores(error, req, res, next) {
       : { error: MENSAJES.conflicto });
     return;
   }
+  // El mensaje de PostgreSQL puede citar valores que escribió el usuario: de la base solo se guardan el código,
+  // la restricción y los campos estructurados que nunca llevan valores (tabla, columna, tipo, rutina, gravedad).
+  const deBase = esErrorDeBase(error);
+  const esError = error instanceof Error;
   registrar('error', 'Error no controlado', {
     metodo: req.method,
-    ruta: req.path,
-    nombre: error && error.name,
+    ruta: rutaParaRegistro(req),
+    nombre: esError ? error.name : typeof error,
     codigo: error && error.code,
-    detalle: error && error.message,
+    ...(deBase
+      ? {
+        restriccion: error.constraint ?? null,
+        tabla: error.table ?? null,
+        columna: error.column ?? null,
+        tipoDato: error.dataType ?? null,
+        rutina: error.routine ?? null,
+        gravedad: error.severity,
+      }
+      : {
+        detalle: esError ? error.message : null,
+        // Solo las primeras líneas de la pila: archivo y línea, para diagnosticar.
+        pila: esError && error.stack ? error.stack.split('\n').slice(1, 6).map((l) => l.trim()).join(' | ') : null,
+      }),
   });
   res.status(500).json({ error: MENSAJES.interno });
 }
 
-module.exports = { ErrorHttp, crearError, registrar, rutaNoEncontrada, manejadorErrores, MENSAJES };
+module.exports = {
+  ErrorHttp, crearError, registrar, registrarSeguridad, responderLimite, salida, rutaNoEncontrada, manejadorErrores,
+  MENSAJES,
+};

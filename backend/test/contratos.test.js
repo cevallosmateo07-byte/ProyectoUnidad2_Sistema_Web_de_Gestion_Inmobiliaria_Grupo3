@@ -2,7 +2,7 @@
 
 // Contratos (API-03; RF-07 a RF-10; UC-09; RNF-13, RNF-14), con reloj fijo en 2026-12-19 (hora de Ecuador).
 
-const { describe, it, before, after } = require('node:test');
+const { describe, it, before, beforeEach, after } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -67,6 +67,9 @@ describe('Contratos: registro, estados, terminación y archivo hostil', () => {
     await propA.entrar('propietario.a');
     await contador.entrar('contador.prueba');
   });
+
+  // Cada caso parte del límite de subidas vacío; el límite en sí se prueba en seguridad.test.js.
+  beforeEach(() => servidor.reiniciarSubidas());
 
   after(async () => {
     fecha.restaurarReloj();

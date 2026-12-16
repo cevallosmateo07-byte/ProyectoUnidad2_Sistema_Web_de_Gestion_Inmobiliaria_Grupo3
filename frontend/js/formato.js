@@ -47,3 +47,10 @@ export function idDeLaUrl(nombre = 'id') {
 export function parametroDeLaUrl(nombre) {
   return new URLSearchParams(window.location.search).get(nombre);
 }
+
+/** Fecha de hoy del equipo del usuario como AAAA-MM-DD (solo para valores por defecto; el servidor decide). */
+export function hoyLocal() {
+  const ahora = new Date();
+  const dos = (n) => String(n).padStart(2, '0');
+  return `${ahora.getFullYear()}-${dos(ahora.getMonth() + 1)}-${dos(ahora.getDate())}`;
+}

@@ -6,7 +6,7 @@ const { publico } = require('../config');
 const persona = require('../models/persona');
 const contrasenas = require('../utils/contrasenas');
 const { validar, esquemas } = require('../utils/validacion');
-const { crearError, registrar } = require('../utils/errores');
+const { crearError, registrar, registrarSeguridad } = require('../utils/errores');
 
 const MENSAJE_CREDENCIALES = 'Usuario o contraseña incorrectos.';
 
@@ -24,6 +24,11 @@ async function iniciarSesion(req, res) {
   const encontrada = await persona.buscarCredenciales(usuario);
   const valida = await contrasenas.verificar(contrasena, encontrada ? encontrada.contrasena_hash : null);
   if (!encontrada || !valida) {
+    // Se registran la IP y el usuario solo si la cuenta existe: si no, lo escrito podría ser una contraseña
+    // tecleada en el campo equivocado, y de eso solo se guarda la longitud.
+    registrarSeguridad('Inicio de sesión fallido', req, encontrada
+      ? { estado: 401, cuentaExiste: true, usuario }
+      : { estado: 401, cuentaExiste: false, usuario: null, longitudUsuario: [...usuario].length });
     throw crearError.credenciales(MENSAJE_CREDENCIALES);
   }
 
@@ -32,7 +37,7 @@ async function iniciarSesion(req, res) {
   req.session.usuario = { idPersona: encontrada.id_persona, nombre: encontrada.nombre, rol: encontrada.rol };
   await promesa(req.session, 'save');
 
-  registrar('info', 'Inicio de sesión', { idPersona: encontrada.id_persona });
+  registrar('info', 'Inicio de sesión', { idPersona: encontrada.id_persona, ip: req.ip || null });
   res.json({ sesion: datosPublicos(req.session.usuario) });
 }
 

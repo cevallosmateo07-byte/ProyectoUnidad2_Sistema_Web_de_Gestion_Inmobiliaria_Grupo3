@@ -43,7 +43,14 @@ async function transaccion(trabajo) {
   try {
     await cliente.query('BEGIN');
     const resultado = await trabajo(cliente);
-    await cliente.query('COMMIT');
+    try {
+      await cliente.query('COMMIT');
+    } catch (error) {
+      // Si la conexión se corta durante el COMMIT, no se sabe si la base lo confirmó: quien llama no debe
+      // deshacer efectos externos (archivos) como si fuera un ROLLBACK seguro.
+      error.enCommit = true;
+      throw error;
+    }
     return resultado;
   } catch (error) {
     try {

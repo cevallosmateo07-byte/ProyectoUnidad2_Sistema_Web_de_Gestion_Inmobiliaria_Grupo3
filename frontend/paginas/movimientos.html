@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingresos y egresos</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/componentes.css">
+  <script type="module" src="/js/movimientos.js"></script>
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera" id="cabecera"></header>
+  <div class="aplicacion">
+    <nav class="menu-lateral" id="menu" aria-label="Módulos"></nav>
+    <main class="contenido" id="contenido" tabindex="-1">
+      <div id="aviso-pagina" class="aviso aviso--error" role="alert"></div>
+      <div id="aviso-resultado" class="aviso aviso--exito" role="status" aria-live="polite" tabindex="-1"></div>
+      <h1>Ingresos y egresos del mes</h1>
+
+      <section id="zona-movimientos" class="seccion" aria-labelledby="titulo-tabla" hidden>
+        <div class="filtros">
+          <div class="campo">
+            <label for="propiedad">Propiedad</label>
+            <select id="propiedad">
+              <option value="">Elige una propiedad</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="mes">Mes</label>
+            <input id="mes" type="month" min="1900-01" max="2100-12" aria-describedby="mes-ayuda">
+            <p id="mes-ayuda" class="campo__ayuda">Los egresos cuentan en el mes de su fecha de emisión.</p>
+          </div>
+        </div>
+
+        <p id="aviso-cerrado" class="aviso aviso--info" role="status" hidden>Mes cerrado: solo consulta.</p>
+
+        <div class="encabezado-vista" id="acciones-mes" hidden>
+          <h2 id="titulo-tabla">Movimientos</h2>
+          <div class="formulario__acciones">
+            <button type="button" id="registrar-ingreso" class="boton boton--secundario">Registrar ingreso</button>
+            <button type="button" id="registrar-egreso" class="boton">Registrar egreso</button>
+          </div>
+        </div>
+
+        <div class="tabla-contenedor">
+          <table class="tabla" id="tabla" aria-busy="false">
+            <caption class="solo-lectores" id="leyenda-tabla">Ingresos y egresos del mes</caption>
+            <thead>
+              <tr>
+                <th scope="col">Fecha</th>
+                <th scope="col">Tipo</th>
+                <th scope="col" class="numero">Monto</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Vence</th>
+                <th scope="col">Comprobante</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla">
+              <tr><td colspan="7" class="tabla__vacia">Elige una propiedad y un mes.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p id="totales" class="totales" role="status" aria-live="polite" hidden></p>
+        <p class="campo__ayuda">Comprobantes en PDF, JPG o PNG. Un mes cerrado solo admite consulta.</p>
+      </section>
+
+      <dialog id="dialogo-ingreso" class="dialogo" aria-labelledby="ingreso-titulo">
+        <h2 id="ingreso-titulo">Registrar ingreso</h2>
+        <form id="formulario-ingreso" novalidate>
+          <p class="leyenda-obligatorios">Los campos con <span aria-hidden="true">*</span> son obligatorios. Cada dato se revisa al salir del campo.</p>
+          <p id="ingreso-modalidad" class="campo__ayuda"></p>
+          <div id="aviso-ingreso" class="aviso aviso--error" role="alert"></div>
+          <div class="campo">
+            <label for="ingreso-fecha" id="ingreso-fecha-etiqueta">Fecha de cobro <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input id="ingreso-fecha" name="fecha" type="date" required min="1900-01-01" aria-required="true"
+                   aria-describedby="ingreso-fecha-ayuda ingreso-fecha-error"
+                   data-mensaje="Escribe la fecha (dd/mm/aaaa); no puede ser posterior a hoy.">
+            <p id="ingreso-fecha-ayuda" class="campo__ayuda">La fecha define el mes del ingreso.</p>
+            <p id="ingreso-fecha-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <fieldset class="campo campo--grupo" id="grupo-temporal" hidden>
+            <legend>Datos de la renta temporal</legend>
+            <div class="campo">
+              <label for="reservas">Reservas <span class="obligatorio" aria-hidden="true">*</span></label>
+              <input id="reservas" name="reservas" type="text" inputmode="numeric" autocomplete="off" required
+                     pattern="\d{1,4}" aria-required="true" aria-describedby="reservas-error"
+                     data-mensaje="Escribe el número de reservas: 0 o más.">
+              <p id="reservas-error" class="campo__error" aria-live="polite"></p>
+            </div>
+            <div class="campo">
+              <label for="noches_ocupadas">Noches ocupadas <span class="obligatorio" aria-hidden="true">*</span></label>
+              <input id="noches_ocupadas" name="noches_ocupadas" type="text" inputmode="numeric" autocomplete="off" required
+                     pattern="([0-9]|[12][0-9]|3[01])" aria-required="true" aria-describedby="noches_ocupadas-error"
+                     data-mensaje="Escribe las noches ocupadas: de 0 a 31.">
+              <p id="noches_ocupadas-error" class="campo__error" aria-live="polite"></p>
+            </div>
+            <div class="campo">
+              <label for="noches_libres">Noches libres <span class="obligatorio" aria-hidden="true">*</span></label>
+              <input id="noches_libres" name="noches_libres" type="text" inputmode="numeric" autocomplete="off" required
+                     pattern="([0-9]|[12][0-9]|3[01])" aria-required="true" aria-describedby="noches_libres-ayuda noches_libres-error"
+                     data-mensaje="Escribe las noches libres: de 0 a 31.">
+              <p id="noches_libres-ayuda" class="campo__ayuda">Ocupadas y libres juntas no superan los días del mes.</p>
+              <p id="noches_libres-error" class="campo__error" aria-live="polite"></p>
+            </div>
+          </fieldset>
+          <div class="campo">
+            <label for="ingreso-monto" id="ingreso-monto-etiqueta">Canon cobrado (USD) <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input id="ingreso-monto" name="ingreso" type="text" inputmode="decimal" autocomplete="off" required
+                   pattern="\d{1,10}([.,]\d{1,2})?" aria-required="true" aria-describedby="ingreso-monto-error"
+                   data-mensaje="Escribe el monto en dólares, con hasta 2 decimales.">
+            <p id="ingreso-monto-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <div class="formulario__acciones">
+            <button type="submit" class="boton" id="ingreso-guardar">Guardar ingreso</button>
+            <button type="button" class="boton boton--secundario" data-cerrar>Cancelar</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="dialogo-egreso" class="dialogo" aria-labelledby="egreso-titulo">
+        <h2 id="egreso-titulo">Registrar egreso</h2>
+        <form id="formulario-egreso" novalidate>
+          <p class="leyenda-obligatorios">Los campos con <span aria-hidden="true">*</span> son obligatorios. Cada dato se revisa al salir del campo.</p>
+          <div id="aviso-egreso" class="aviso aviso--error" role="alert"></div>
+          <div class="campo">
+            <label for="tipo">Tipo de egreso <span class="obligatorio" aria-hidden="true">*</span></label>
+            <select id="tipo" name="tipo" required aria-required="true" aria-describedby="tipo-error"
+                    data-mensaje="Elige el tipo de egreso.">
+              <option value="">Elige un tipo</option>
+              <option value="LUZ">Luz</option>
+              <option value="AGUA">Agua</option>
+              <option value="TELEFONO">Teléfono</option>
+              <option value="INTERNET">Internet</option>
+              <option value="ALICUOTA">Alícuota</option>
+              <option value="MANTENIMIENTO">Mantenimiento</option>
+              <option value="REPARACION">Reparación</option>
+              <option value="REPOSICION">Reposición de inventario</option>
+              <option value="ADMINISTRACION">Administración</option>
+            </select>
+            <p id="tipo-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="monto">Monto (USD) <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input id="monto" name="monto" type="text" inputmode="decimal" autocomplete="off" required
+                   pattern="\d{1,10}([.,]\d{1,2})?" data-mayor-que="0" aria-required="true" aria-describedby="monto-error"
+                   data-mensaje="Escribe el monto en dólares: mayor que 0, con hasta 2 decimales.">
+            <p id="monto-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="fecha_emision">Fecha de emisión <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input id="fecha_emision" name="fecha_emision" type="date" required min="1900-01-01" max="2100-12-31"
+                   aria-required="true" aria-describedby="fecha_emision-ayuda fecha_emision-error"
+                   data-mensaje="Escribe la fecha de emisión (dd/mm/aaaa).">
+            <p id="fecha_emision-ayuda" class="campo__ayuda">Define el mes del egreso.</p>
+            <p id="fecha_emision-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="fecha_vencimiento">Fecha de vencimiento <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input id="fecha_vencimiento" name="fecha_vencimiento" type="date" required min="1900-01-01" max="2100-12-31"
+                   aria-required="true" aria-describedby="fecha_vencimiento-error"
+                   data-mensaje="Escribe la fecha de vencimiento (dd/mm/aaaa); no puede ser anterior a la de emisión.">
+            <p id="fecha_vencimiento-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="estado_pago">Estado de pago <span class="obligatorio" aria-hidden="true">*</span></label>
+            <select id="estado_pago" name="estado_pago" required aria-required="true" aria-describedby="estado_pago-error"
+                    data-mensaje="Elige el estado de pago.">
+              <option value="PENDIENTE">Pendiente</option>
+              <option value="PAGADO">Pagado</option>
+            </select>
+            <p id="estado_pago-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="archivo">Comprobante <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input id="archivo" name="archivo" type="file" accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png"
+                   required aria-required="true" aria-describedby="archivo-ayuda archivo-error"
+                   data-mensaje="Adjunta el comprobante en PDF, JPG o PNG.">
+            <p id="archivo-ayuda" class="campo__ayuda">PDF, JPG o PNG, de 10 MB como máximo.</p>
+            <p id="archivo-error" class="campo__error" aria-live="polite"></p>
+          </div>
+          <div class="formulario__acciones">
+            <button type="submit" class="boton" id="egreso-guardar">Guardar egreso</button>
+            <button type="button" class="boton boton--secundario" data-cerrar>Cancelar</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+</body>
+</html>

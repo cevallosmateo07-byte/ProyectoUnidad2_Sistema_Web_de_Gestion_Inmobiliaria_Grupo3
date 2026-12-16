@@ -9,6 +9,10 @@ const { ErrorHttp, crearError } = require('./errores');
 const CONTROL = /[\u0000-\u001F\u007F]/;
 // En textos de varias líneas se permiten tabulador y saltos de línea; el resto de controles, no.
 const CONTROL_MULTILINEA = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
+// Caracteres invisibles o engañosos en los textos: controles C1, guion blando, marcas y controles de dirección
+// (invierten el orden en que se ve el texto), caracteres de ancho cero (incluidos el ZWJ, así que los emojis
+// compuestos no se admiten, y la marca de orden de bytes), separadores de línea Unicode y etiquetas invisibles.
+const INVISIBLES = /[\u0080-\u009F\u00AD\u061C\u180E\u200B-\u200F\u2028-\u202E\u2060-\u2064\u2066-\u2069\uFEFF\u{E0000}-\u{E007F}]/u;
 const PATRONES = Object.freeze({
   nombre: /^[\p{L}\p{M}][\p{L}\p{M} .'-]*$/u,
   cedula: /^\d{10}$/,
@@ -27,6 +31,15 @@ const ANIO_MINIMO = 1900;
 const TIPOS_CONTRATO = Object.freeze(['ARRENDAMIENTO', 'ADMINISTRACION']);
 const ESTADOS_CONTRATO = Object.freeze(['POR_INICIAR', 'VIGENTE', 'VENCIDO', 'TERMINADO']);
 const PORCENTAJES_COMISION = Object.freeze(['20', '25', '30']);
+const ESTADOS_ITEM = Object.freeze(['NUEVO', 'BUENO', 'REGULAR', 'DANADO', 'DADO_DE_BAJA']);
+const TIPOS_EGRESO = Object.freeze([
+  'LUZ', 'AGUA', 'TELEFONO', 'INTERNET', 'ALICUOTA', 'MANTENIMIENTO', 'REPARACION', 'REPOSICION', 'ADMINISTRACION',
+]);
+const ESTADOS_PAGO = Object.freeze(['PENDIENTE', 'PAGADO']);
+const IMPORTE_MAXIMO = 9999999999.99;
+const reglaObservaciones = Object.freeze({
+  tipo: 'texto', max: 1000, multilinea: true, mensaje: 'Las observaciones admiten hasta 1000 caracteres.',
+});
 const reglaId = (mensaje, requerido = true) => ({ tipo: 'entero', requerido, min: 1, max: 2147483647, mensaje });
 
 /**
@@ -62,7 +75,9 @@ function validarValor(regla, entrada) {
       if (typeof entrada !== 'string') return { error: regla.mensaje };
       let valor = entrada.trim();
       if (regla.minusculas) valor = valor.toLowerCase();
-      if ((regla.multilinea ? CONTROL_MULTILINEA : CONTROL).test(valor)) return { error: regla.mensaje };
+      if ((regla.multilinea ? CONTROL_MULTILINEA : CONTROL).test(valor) || INVISIBLES.test(valor)) {
+        return { error: regla.mensaje };
+      }
       if (regla.min !== undefined && [...valor].length < regla.min) return { error: regla.mensaje };
       if (regla.max !== undefined && [...valor].length > regla.max) return { error: regla.mensaje };
       if (regla.patron && !regla.patron.test(valor)) return { error: regla.mensaje };
@@ -292,8 +307,84 @@ const esquemas = Object.freeze({
   propietarioDeLaPropiedad: Object.freeze({
     id_propietario: { tipo: 'entero', requerido: true, min: 1, max: 2147483647, mensaje: 'Elige el propietario.' },
   }),
+
+  // Consulta por propiedad (GET /api/inventario?propiedad=).
+  consultaPropiedad: Object.freeze({ propiedad: reglaId('Elige la propiedad.') }),
+
+  // Ítem del inventario (RF-13; API-08). La fecha es opcional: si falta, el controlador pone la de hoy.
+  // Un ítem nuevo no puede nacer dado de baja.
+  itemInventario: Object.freeze({
+    id_propiedad: reglaId('Elige la propiedad.'),
+    descripcion: { tipo: 'texto', requerido: true, min: 2, max: 120, mensaje: 'Escribe la descripción del ítem (de 2 a 120 caracteres).' },
+    categoria: { tipo: 'texto', requerido: true, min: 2, max: 40, mensaje: 'Escribe la categoría (de 2 a 40 caracteres).' },
+    cantidad: { tipo: 'entero', requerido: true, min: 1, max: 100000, mensaje: 'Escribe la cantidad: un número entero mayor que 0.' },
+    precio_unitario: {
+      tipo: 'decimal', requerido: true, min: 0, max: IMPORTE_MAXIMO,
+      mensaje: 'Escribe el precio unitario en dólares: 0 o más, con hasta 2 decimales.',
+    },
+    estado: {
+      tipo: 'enumeracion', valores: ESTADOS_ITEM.filter((e) => e !== 'DADO_DE_BAJA'), porDefecto: 'NUEVO',
+      mensaje: 'Elige el estado del ítem: nuevo, bueno, regular o dañado.',
+    },
+    fecha: { tipo: 'fecha', mensaje: 'Escribe la fecha del ítem (dd/mm/aaaa).' },
+    observaciones: reglaObservaciones,
+  }),
+
+  // Cambio de estado de un ítem (RF-15): la fecha la pone el servidor (hoy).
+  estadoItem: Object.freeze({
+    estado: { tipo: 'enumeracion', requerido: true, valores: ESTADOS_ITEM, mensaje: 'Elige el nuevo estado del ítem.' },
+    observaciones: reglaObservaciones,
+  }),
+
+  // Ingreso del mes (RF-17, RF-18; API-06). La fecha define el mes del reporte.
+  ingreso: Object.freeze({
+    id_propiedad: reglaId('Elige la propiedad.'),
+    fecha: { tipo: 'fecha', requerido: true, mensaje: 'Escribe la fecha (dd/mm/aaaa).' },
+    ingreso: {
+      tipo: 'decimal', requerido: true, min: 0, max: IMPORTE_MAXIMO,
+      mensaje: 'Escribe el monto en dólares: 0 o más, con hasta 2 decimales.',
+    },
+  }),
+
+  // Datos propios de la renta temporal (RF-18).
+  ingresoTemporal: Object.freeze({
+    reservas: { tipo: 'entero', requerido: true, min: 0, max: 1000, mensaje: 'Escribe el número de reservas: 0 o más.' },
+    noches_ocupadas: { tipo: 'entero', requerido: true, min: 0, max: 31, mensaje: 'Escribe las noches ocupadas: de 0 a 31.' },
+    noches_libres: { tipo: 'entero', requerido: true, min: 0, max: 31, mensaje: 'Escribe las noches libres: de 0 a 31.' },
+  }),
+
+  // Egreso (RF-19; API-07). Llega como multipart: todo es texto. El mes es el de la fecha de emisión.
+  egreso: Object.freeze({
+    id_propiedad: reglaId('Elige la propiedad.'),
+    tipo: { tipo: 'enumeracion', requerido: true, valores: TIPOS_EGRESO, mensaje: 'Elige el tipo de egreso.' },
+    monto: {
+      tipo: 'decimal', requerido: true, mayorQue: 0, max: IMPORTE_MAXIMO,
+      mensaje: 'Escribe el monto en dólares: mayor que 0, con hasta 2 decimales.',
+    },
+    fecha_emision: { tipo: 'fecha', requerido: true, mensaje: 'Escribe la fecha de emisión (dd/mm/aaaa).' },
+    fecha_vencimiento: { tipo: 'fecha', requerido: true, mensaje: 'Escribe la fecha de vencimiento (dd/mm/aaaa).' },
+    estado_pago: {
+      tipo: 'enumeracion', valores: ESTADOS_PAGO, porDefecto: 'PENDIENTE',
+      mensaje: 'Elige el estado de pago: pendiente o pagado.',
+    },
+  }),
+
+  // Cambio del estado de pago de un egreso (CR-13 propuesto).
+  pagoEgreso: Object.freeze({
+    estado_pago: {
+      tipo: 'enumeracion', requerido: true, valores: ESTADOS_PAGO, mensaje: 'Elige el estado de pago: pendiente o pagado.',
+    },
+  }),
+
+  // Movimientos de una propiedad en un mes (RF-20; API-09, solo ingresos, egresos y totales en el Incremento 1).
+  consultaMes: Object.freeze({
+    propiedad: reglaId('Elige la propiedad.'),
+    mes: { tipo: 'entero', requerido: true, min: 1, max: 12, mensaje: 'Elige el mes.' },
+    anio: { tipo: 'entero', requerido: true, min: ANIO_MINIMO, max: 2100, mensaje: 'Elige el año.' },
+  }),
 });
 
 module.exports = {
   validar, validarVarios, validarValor, vacio, esquemas, ROLES, TIPOS_PERSONA, MODALIDADES, ANIO_MINIMO, PATRONES,
+  ESTADOS_ITEM, TIPOS_EGRESO, ESTADOS_PAGO,
 };

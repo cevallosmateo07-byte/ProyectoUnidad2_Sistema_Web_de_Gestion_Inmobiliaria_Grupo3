@@ -53,6 +53,8 @@ const publico = Object.freeze({
   }),
   intentosLogin: Object.freeze({ ventanaMs: 15 * MINUTO, maximoFallidos: 5, maximoPorCuenta: 10, maximoPorIp: 20 }),
   peticionesApi: Object.freeze({ ventanaMs: MINUTO, maximo: 300 }),
+  // Subidas por persona (contratos y comprobantes juntos); cuenta cada intento, también los rechazados.
+  subidas: Object.freeze({ ventanaMs: 15 * MINUTO, maximo: 20 }),
   contrasena: Object.freeze({ costoBcrypt: 12, longitudMinima: 12, bytesMaximos: 72 }),
   paginacion: Object.freeze({ tamano: 50 }),
   // Archivos subidos (SECURITY.md §20.6, RNF-06): volumen fuera de toda raíz pública. Las pruebas usan una
@@ -60,7 +62,9 @@ const publico = Object.freeze({
   archivos: Object.freeze({
     directorio: esPrueba ? path.join(os.tmpdir(), 'gi-archivos-prueba') : '/app/archivos',
     carpetaContratos: 'contratos',
+    carpetaComprobantes: 'comprobantes',
     tamanoMaximoPdf: 10 * MEGABYTE,
+    tamanoMaximoComprobante: 10 * MEGABYTE,
   }),
   // Avisos de vencimiento (RF-11, RN-15): siete días antes. La tarea revisa cada hora y envía una sola vez
   // por contrato mientras la API siga encendida (registro en memoria; riesgo aceptado en DECISIONS).

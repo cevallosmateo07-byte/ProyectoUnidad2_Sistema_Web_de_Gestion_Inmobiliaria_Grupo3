@@ -11,6 +11,8 @@ export const RUTAS = Object.freeze({
   propiedadFormulario: '/paginas/propiedad-formulario.html',
   contratos: '/paginas/contratos.html',
   contratoFormulario: '/paginas/contrato-formulario.html',
+  inventario: '/paginas/inventario.html',
+  movimientos: '/paginas/movimientos.html',
 });
 
 export const NOMBRES_MODALIDAD = Object.freeze({

@@ -98,7 +98,7 @@ async function insertarContrato(datos) {
 }
 
 async function iniciarServidor() {
-  const { app, almacen } = crearApp();
+  const { app, almacen, almacenSubidas } = crearApp();
   const servidor = await new Promise((resolver) => {
     const s = app.listen(0, '127.0.0.1', () => resolver(s));
   });
@@ -106,6 +106,8 @@ async function iniciarServidor() {
   return {
     url,
     almacen,
+    /** Vacía los contadores del límite de subidas (como si pasara su ventana de 15 minutos). */
+    reiniciarSubidas: () => almacenSubidas.resetAll(),
     cerrar: () => new Promise((resolver) => servidor.close(() => resolver())),
   };
 }
@@ -194,14 +196,33 @@ function pdfDePrueba(texto = 'Contrato de prueba') {
   return Buffer.from(`%PDF-1.4\n1 0 obj\n<< /Title (${texto}) >>\nendobj\ntrailer\n<< /Root 1 0 R >>\n%%EOF\n`, 'latin1');
 }
 
-/** Archivos guardados en la carpeta de contratos de las pruebas. */
-function archivosGuardados() {
-  const carpeta = path.join(publico.archivos.directorio, publico.archivos.carpetaContratos);
-  return fs.existsSync(carpeta) ? fs.readdirSync(carpeta) : [];
+/** JPG mínimo para las pruebas: marcadores SOI (FF D8 FF) y EOI (FF D9) con relleno entre ambos. */
+function jpgDePrueba() {
+  return Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(32, 0x11), Buffer.from([0xff, 0xd9])]);
+}
+
+/** PNG mínimo para las pruebas: firma, fragmento IHDR y fragmento IEND final. */
+function pngDePrueba() {
+  return Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    Buffer.from([0, 0, 0, 13]), Buffer.from('IHDR', 'latin1'), Buffer.alloc(13, 1), Buffer.alloc(4, 0),
+    Buffer.from([0, 0, 0, 0]), Buffer.from('IEND', 'latin1'), Buffer.from([0xae, 0x42, 0x60, 0x82]),
+  ]);
+}
+
+/**
+ * Archivos guardados en una carpeta del volumen de las pruebas (por defecto, la de contratos).
+ * @param {string} [carpeta]
+ */
+function archivosGuardados(carpeta = publico.archivos.carpetaContratos) {
+  const ruta = path.join(publico.archivos.directorio, carpeta);
+  return fs.existsSync(ruta) ? fs.readdirSync(ruta) : [];
 }
 
 module.exports = {
   pdfDePrueba,
+  jpgDePrueba,
+  pngDePrueba,
   archivosGuardados,
   prepararBase, crearUsuario, crearPersona, crearPropiedad, insertarContrato, iniciarServidor, Cliente, CONTRASENA_PRUEBA, db,
 };

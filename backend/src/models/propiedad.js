@@ -65,11 +65,36 @@ async function buscarVisible(id, idPropietario) {
 }
 
 /**
- * Solo dice si el identificador existe (para distinguir 403 de 404, DADS §7). No devuelve datos.
+ * Datos mínimos de una propiedad dentro del alcance (inventario, ingresos y egresos); null si no existe o es ajena.
+ * Con `bloquear`, la fila queda bloqueada hasta el fin de la transacción: las escrituras sobre la misma
+ * propiedad se hacen una tras otra (SECURITY.md §16). `FOR NO KEY UPDATE` no frena los INSERT que solo
+ * comprueban la clave foránea (inventario, contratos).
  * @param {number} id
+ * @param {number | null} idPropietario
+ * @param {{ cliente?: import('pg').PoolClient, bloquear?: boolean }} [opciones]
+ * @returns {Promise<{ id_propiedad: number, nombre: string, modalidad: string, amoblada: boolean } | null>}
  */
-async function existe(id) {
-  const { rowCount } = await consultar('SELECT 1 FROM propiedades WHERE id_propiedad = $1', [id]);
+async function resumenVisible(id, idPropietario, { cliente, bloquear = false } = {}) {
+  const { rows } = await consultar(
+    `SELECT id_propiedad, nombre, modalidad, amoblada
+       FROM propiedades
+      WHERE id_propiedad = $1
+        AND ($2::int IS NULL OR id_propietario = $2)
+      ${bloquear ? 'FOR NO KEY UPDATE' : ''}`,
+    [id, idPropietario],
+    cliente,
+  );
+  return rows[0] || null;
+}
+
+/**
+ * Solo dice si el identificador existe (para distinguir 403 de 404, DADS §7). No devuelve datos.
+ * Dentro de una transacción, usa su `cliente` (no pide otra conexión al pool mientras tiene un bloqueo).
+ * @param {number} id
+ * @param {import('pg').PoolClient} [cliente]
+ */
+async function existe(id, cliente) {
+  const { rowCount } = await consultar('SELECT 1 FROM propiedades WHERE id_propiedad = $1', [id], cliente);
   return rowCount > 0;
 }
 
@@ -150,6 +175,7 @@ module.exports = {
   listar,
   listarNombres,
   buscarVisible,
+  resumenVisible,
   existe,
   crear,
   actualizar,

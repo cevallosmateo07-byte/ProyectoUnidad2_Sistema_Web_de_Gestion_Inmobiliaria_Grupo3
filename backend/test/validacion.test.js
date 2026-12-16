@@ -36,6 +36,27 @@ describe('Borde de validación', () => {
     for (const malo of ['a\u0000b', 'a\u0007b', 'a\u001Bb', 'a\u007Fb']) assert.ok('error' in validarValor(regla, malo));
   });
 
+  it('texto: rechaza controles C1, controles de dirección y caracteres de ancho cero (una o varias líneas)', () => {
+    const invisibles = [
+      'a\u0085b', 'a\u009Bb', // controles C1
+      'factura\u202Efdp.exe', 'a\u202Ab', 'a\u2066b', 'a\u2069b', 'a\u200Eb', 'a\u200Fb', 'a\u061Cb', // dirección
+      'a\u200Bb', 'a\u200Cb', 'a\u200Db', 'a\u2060b', 'a\uFEFFb', // ancho cero y marca de orden de bytes
+      'a\u0080b', 'a\u009Fb', 'a\u202Bb', 'a\u202Db', 'a\u2064b', 'a\u2067b', 'a\u2068b', // extremos de rangos
+      'a\u00ADb', 'a\u180Eb', 'a\u2028b', 'a\u2029b', 'a\u{E0041}b', 'a\u{E007F}b', // guion blando, separadores, etiquetas
+    ];
+    for (const multilinea of [false, true]) {
+      const regla = { tipo: 'texto', multilinea, max: 50, mensaje: 'x' };
+      for (const malo of invisibles) {
+        assert.ok('error' in validarValor(regla, malo), `${multilinea} ${JSON.stringify(malo)}`);
+      }
+      // Tildes, eñes, comillas tipográficas y emojis simples siguen permitidos.
+      // También los vecinos de los rangos: espacio duro, guion, superíndice cero y espacio estrecho.
+      for (const bueno of ['Peña Ñandú', 'Calle “Los Álamos” nº 5', 'Vista al mar 🌊', 'a\u00A0b', 'a\u2010b', 'a\u2070b', 'a\u202Fb']) {
+        assert.deepEqual(validarValor(regla, bueno), { valor: bueno });
+      }
+    }
+  });
+
   it('descarta los campos que no están en el esquema', () => {
     const r = validar(esquemas.login, { usuario: 'Ana.Ejemplo', contrasena: 'x', rol: 'ADMINISTRADOR' });
     assert.deepEqual(r, { usuario: 'ana.ejemplo', contrasena: 'x' });

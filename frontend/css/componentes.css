@@ -363,3 +363,26 @@ a.boton {
 .lista-avisos .aviso {
   margin-bottom: var(--espacio-2);
 }
+
+/* Filtros de una vista (propiedad y mes) */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--espacio-4);
+  margin-bottom: var(--espacio-4);
+}
+
+.filtros .campo {
+  min-width: 240px;
+}
+
+/* Totales y valores calculados por el servidor */
+.totales {
+  margin: var(--espacio-4) 0;
+  padding: var(--espacio-3) var(--espacio-4);
+  border: var(--borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  font-weight: var(--peso-fuerte);
+}

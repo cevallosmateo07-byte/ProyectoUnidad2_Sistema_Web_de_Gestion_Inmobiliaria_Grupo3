@@ -3,7 +3,6 @@
 // Contratos (COMP-04, COMP-09; API-03; RF-07 a RF-10; UC-09). Solo el administrador registra, lista y termina
 // (la ruta lo exige). El estado se calcula por fechas con utils/contratos.js y la fecha de utils/fecha.js.
 
-const { pipeline } = require('node:stream/promises');
 const { publico } = require('../config');
 const contrato = require('../models/contrato');
 const { alcancePropiedades } = require('../middlewares/duenio');
@@ -160,7 +159,12 @@ async function registrarContrato(req, res) {
     });
   } catch (error) {
     // Si la base no guardó el contrato (ROLLBACK), el archivo no debe quedar huérfano en el volumen.
-    if (archivoGuardado) {
+    // Si falló el COMMIT, el contrato pudo quedar guardado: se conserva el archivo y se deja constancia.
+    if (archivoGuardado && error.enCommit) {
+      registrar('error', 'COMMIT incierto al registrar un contrato; se conserva el PDF', {
+        archivo: archivoGuardado, codigo: error.code,
+      });
+    } else if (archivoGuardado) {
       await archivos.borrar(archivoGuardado).catch((fallo) => {
         registrar('error', 'No se pudo borrar un archivo huérfano', {
           archivo: archivoGuardado, codigo: fallo.code, detalle: fallo.message,
@@ -218,25 +222,8 @@ async function pdf(req, res) {
     throw crearError.noExiste('El archivo del contrato no está disponible. Avisa al administrador del sistema.');
   }
 
-  res.set({
-    'Content-Type': 'application/pdf',
-    'Content-Length': String(abierto.tamano),
-    'Content-Disposition': `inline; filename="contrato-${id}.pdf"`,
-    'X-Content-Type-Options': 'nosniff',
-  });
   registrar('info', 'PDF de contrato abierto', { idContrato: id, por: req.session.usuario.idPersona });
-  try {
-    await pipeline(abierto.flujo, res);
-  } catch (error) {
-    // Las cabeceras ya salieron: no se puede responder otro estado, solo dejar constancia.
-    if (error.code === 'ERR_STREAM_PREMATURE_CLOSE') {
-      registrar('info', 'El cliente cerró la descarga del PDF antes de terminar', { idContrato: id });
-    } else {
-      registrar('error', 'Falló el envío del PDF de un contrato', { idContrato: id, codigo: error.code });
-    }
-    abierto.flujo.destroy();
-    if (!res.writableEnded) res.destroy();
-  }
+  await archivos.enviar(res, abierto, `contrato-${id}`, { idContrato: id });
 }
 
 module.exports = { registrarContrato, listar, terminar, pdf };
